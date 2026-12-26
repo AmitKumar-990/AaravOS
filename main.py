@@ -2,7 +2,7 @@ import argparse
 import math
 import os
 import sys
-from threading import Event
+from threading import Event, Thread
 from concurrent.futures import ThreadPoolExecutor, Future
 from core import voice
 from core import vision
@@ -173,6 +173,28 @@ class Bridge(QObject):
             self.e.s.message(self.session, "error", str(exc))
 
     def narrate(self, text, stop, rate, volume):
+        if stop.is_set() or self.halted.is_set():
+            return
+        done = Event()
+
+        def monitor():
+            try:
+                voice.playback_controls(done, stop, self.halt)
+            except OSError:
+                self.notice.emit("Voice interruption unavailable. Use STOP ALL or the hotkey.")
+
+        watcher = None
+        if self.enabled and not self.muted and not stop.is_set():
+            watcher = Thread(target=monitor, daemon=True)
+            watcher.start()
+        try:
+            self._play_reply(text, stop, rate, volume)
+        finally:
+            done.set()
+            if watcher:
+                watcher.join(timeout=1)
+
+    def _play_reply(self, text, stop, rate, volume):
         pcm = b""
         if self.neural_id and time.monotonic() >= self.neural_retry:
             from core.store import redact
@@ -324,7 +346,7 @@ class Bridge(QObject):
                         )
                 else:
                     if not self.discard and self.sound_state == "wake":
-                        if result:
+                        if result and result != "interrupt":
                             if result == "emergency":
                                 self.audio = None
                                 self.act("stop", "", "")

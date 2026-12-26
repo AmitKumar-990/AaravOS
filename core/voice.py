@@ -12,25 +12,48 @@ from collections.abc import Callable
 import httpx
 
 
-def wake(stop: Event) -> bool | str:
+def wake_result(raw: bytes, controls_only: bool = False) -> bool | str:
+    """Never dispatch dictation from the playback control listener."""
+    phrase = raw.decode("utf-8", errors="replace").strip().rstrip("?!.,")
+    key = " ".join(phrase.casefold().split())
+    if key in ("aarav emergency stop", "hey aarav emergency stop"):
+        return "emergency"
+    if key in ("aarav stop speaking", "hey aarav stop speaking"):
+        return "interrupt"
+    if controls_only:
+        return False
+    if key in ("aarav", "hey aarav"):
+        return True
+    if key.startswith(("aarav ", "hey aarav ")):
+        return phrase[:512]
+    return False
+
+
+def wake(stop: Event, controls_only: bool = False) -> bool | str:
     import subprocess
     import win32api
     from pathlib import Path
 
     script = r"""
 $ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$controlsOnly=__CONTROLS__
 Add-Type -AssemblyName System.Speech
 $engine=[System.Speech.Recognition.SpeechRecognitionEngine]::new([Globalization.CultureInfo]::GetCultureInfo('en-US'))
 try {
-  $choices=[System.Speech.Recognition.Choices]::new([string[]]@('Aarav','Hey Aarav','Aarav emergency stop'))
+  $words=@('Aarav emergency stop','Hey Aarav emergency stop','Aarav stop speaking','Hey Aarav stop speaking')
+  if(-not $controlsOnly){$words+=@('Aarav','Hey Aarav')}
+  $choices=[System.Speech.Recognition.Choices]::new([string[]]$words)
   $grammar=[System.Speech.Recognition.GrammarBuilder]::new($choices)
   $grammar.Culture=$engine.RecognizerInfo.Culture
   $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new($grammar))
+  if(-not $controlsOnly){
   $prefix=[System.Speech.Recognition.GrammarBuilder]::new()
   $prefix.Culture=$engine.RecognizerInfo.Culture
   $prefix.Append("Aarav")
   $prefix.AppendDictation()
   $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new($prefix))
+  }
   $engine.SetInputToDefaultAudioDevice()
   $end=[DateTime]::UtcNow.AddSeconds(60)
   while([DateTime]::UtcNow -lt $end){
@@ -39,6 +62,7 @@ try {
   }
 } finally { $engine.Dispose() }
 """
+    script = script.replace("__CONTROLS__", "$true" if controls_only else "$false")
     binary = Path(win32api.GetSystemDirectory()) / "WindowsPowerShell/v1.0/powershell.exe"
     if stop.is_set():
         return False
@@ -55,14 +79,22 @@ try {
                 return False
         if proc.returncode:
             raise OSError("Windows speech recognition unavailable")
-        phrase = proc.communicate()[0].strip().lower()
-        if phrase.startswith(b"aarav ") and phrase != b"aarav emergency stop":
-            return phrase.decode("utf8", errors="replace")[:512]
-        return (
-            "emergency"
-            if phrase.endswith(b"emergency stop")
-            else phrase in (b"aarav", b"hey aarav")
-        )
+        return wake_result(proc.communicate()[0], controls_only)
+
+
+def playback_controls(done: Event, stop: Event, halt: Callable[[], None]) -> None:
+    """Listen locally for cancellation only. Never forward audio or commands."""
+    while not done.is_set() and not stop.is_set():
+        result = wake(done, controls_only=True)
+        if done.is_set() or stop.is_set():
+            return
+        if result == "emergency":
+            stop.set()
+            halt()
+            return
+        if result == "interrupt":
+            stop.set()
+            return
 
 
 class Header(ctypes.Structure):

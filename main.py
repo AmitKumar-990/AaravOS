@@ -65,6 +65,8 @@ class Bridge(QObject):
             "SELECT coalesce(max(rowid),0) FROM messages"
         ).fetchone()[0]
         self.until = 0.0
+        self.voice_feedback = ""
+        self.reprompted = False
         self.pending_voice = ""
         self.retry_audio = 0.0
         self.talk = False
@@ -137,7 +139,9 @@ class Bridge(QObject):
             self.until = 0
             self.talk = False
             return
+        self.reprompted = False
         if not phrase:
+            self.voice_feedback = "Yes, I'm listening."
             return
         self.until = time.monotonic() + self.timeout
         if (
@@ -171,6 +175,7 @@ class Bridge(QObject):
         except ValueError as exc:
             self.notice.emit(str(exc))
             self.e.s.message(self.session, "error", str(exc))
+            self.voice_feedback = "I couldn't process that. Please check the dashboard."
 
     def narrate(self, text, stop, rate, volume):
         if stop.is_set() or self.halted.is_set():
@@ -220,6 +225,15 @@ class Bridge(QObject):
             if self.until:
                 self.until = now + self.timeout
         if self.audio or now < self.retry_audio:
+            return
+        if self.voice_feedback:
+            reply, self.voice_feedback = self.voice_feedback, ""
+            self.sound_state = "speaking"
+            self.discard = False
+            self.audio_stop = Event()
+            self.audio = self.audio_pool.submit(
+                self.narrate, reply, self.audio_stop, self.rate, self.speech_volume
+            )
             return
         if self.pending_voice:
             row = self.e.s.get(self.pending_voice)
@@ -352,8 +366,8 @@ class Bridge(QObject):
                                 self.act("stop", "", "")
                                 return
                             self.until = time.monotonic() + self.timeout
-                            if isinstance(result, str) and not self.e.future:
-                                self.heard(result)
+                            if not self.e.future:
+                                self.heard(result if isinstance(result, str) else "Aarav")
 
                     if not self.discard and self.sound_state == "transcribing":
                         self.heard(result)
@@ -362,6 +376,14 @@ class Bridge(QObject):
                 self.audio = None
                 if not self.discard:
                     self.retry_audio = time.monotonic() + 3
+                    if self.sound_state == "transcribing" and str(exc).startswith("No clear speech"):
+                        self.retry_audio = 0
+                        if self.reprompted:
+                            self.until = 0
+                        else:
+                            self.reprompted = True
+                            self.voice_feedback = "I didn't catch that. Please say it again."
+                            self.until = time.monotonic() + self.timeout
                     self.notice.emit(
                         str(exc)
                         if self.sound_state == "transcribing"
@@ -646,6 +668,7 @@ class Bridge(QObject):
                 self.enabled = False
                 self.locked = self.muted = self.discard = True
                 self.pending_voice = ""
+                self.voice_feedback = ""
                 self.picture = self.vision_text = ""
                 self.talk = False
                 self.until = 0
@@ -747,6 +770,7 @@ class Bridge(QObject):
             if action == "talk":
                 self.audio_stop.set()
                 self.discard = True
+                self.reprompted = False
                 self.talk = True
                 self.until = time.monotonic() + self.timeout
                 self.retry_audio = 0

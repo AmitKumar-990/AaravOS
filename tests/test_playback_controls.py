@@ -35,3 +35,21 @@ class VoiceControls(TestCase):
             voice.playback_controls(done, stop, halt)
         halt.assert_not_called()
         self.assertFalse(stop.is_set())
+
+    def test_late_command_keeps_only_short_preroll(self):
+        data = bytearray()
+        quiet = bytes(3200)
+        speech = b"\x00\x10" * 1600
+        for _ in range(180):
+            self.assertFalse(voice.capture_block(data, quiet, False))
+        self.assertEqual(len(data), 12800)
+        self.assertTrue(voice.capture_block(data, speech, False))
+        for _ in range(8):
+            voice.capture_block(data, quiet, True)
+        self.assertEqual(data, quiet * 4 + speech + quiet * 8)
+
+    def test_wake_and_command(self):
+        self.assertIs(voice.wake_result(b"Hey Aarav"), True)
+        self.assertEqual(voice.wake_result(b"Hey Aarav open Calculator"),
+                         "Hey Aarav open Calculator")
+        self.assertFalse(voice.wake_result(b"open Calculator"))

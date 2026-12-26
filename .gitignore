@@ -1,0 +1,17 @@
+.env*
+!.env.example
+__pycache__/
+*.sqlite*
+runtime/
+storage/
+storage-*/
+workspace/
+backups/
+cache/
+AaravOScachepytest/
+logs/
+build/
+dist/
+*.spec
+.venv/
+.*_cache/

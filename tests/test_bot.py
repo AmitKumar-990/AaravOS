@@ -1,0 +1,109 @@
+import time
+from unittest.mock import patch
+import pytest
+from core.engine import Engine
+from core.bot import Bot, Owner
+from core.store import Store
+
+
+def test_private_chat(tmp_path):
+    s = Store(tmp_path)
+    e = Engine(s)
+    bot = Bot(e, Owner(7, 7), "12345:" + "a" * 30, "Home")
+
+    def msg(i, text, user=7):
+        return {
+            "update_id": i,
+            "message": {
+                "from": {"id": user, "is_bot": False},
+                "chat": {"id": 7, "type": "private"},
+                "text": text,
+                "date": int(time.time()),
+            },
+        }
+
+    with pytest.raises(PermissionError):
+        bot.handle(msg(1, "hi", 8))
+    bot.handle(msg(2, "hello"))
+    assert s.history("Home")[0]["body"] == "hello"
+    with (
+        patch("core.engine.credential", return_value="test"),
+        patch("core.engine.cloud.request", return_value=("answer", [])),
+    ):
+        e.tick()
+        bot.notify()
+        assert bot.challenge
+        with s.db:
+            s.db.execute("UPDATE telegram SET at=0")
+        bot.handle(msg(3, "/approve wrong"))
+        assert e.preview
+        with s.db:
+            s.db.execute("UPDATE telegram SET at=0")
+        bot.handle(msg(4, "/approve " + bot.challenge[1]))
+        e.future.result(3)
+        e.tick()
+        bot.notify()
+        assert bot.out[-1] == "answer"
+    bot.close()
+    e.pool.shutdown()
+    s.db.close()
+
+
+def test_remote_progress_is_metadata_only(tmp_path):
+    from core import plans
+
+    s = Store(tmp_path)
+    e = Engine(s)
+    bot = Bot(e, Owner(7, 7), "12345:" + "b" * 30, "Home")
+    try:
+        key = s.enqueue("Home", "chat", "private")
+        bot.pending[key] = ""
+        s.transition(key, "verifying")
+        plans.save(s, key, "private reply", [dict(action="read", payload="private.py")])
+        plans.start(s, key)
+        e.tick()
+        bot.notify()
+        assert "0/1 completed 1 approval" in bot.out[-1]
+        assert "private" not in str(bot.out)
+        assert not bot.challenge
+        e.approve(e.key)
+        with pytest.raises(FileNotFoundError):
+            e.future.result(5)
+        e.tick()
+        bot.notify()
+        assert "failed" in bot.out[-1] and "private" not in str(bot.out)
+        assert key not in bot.pending
+    finally:
+        bot.close()
+        e.pool.shutdown()
+        s.db.close()
+
+
+def test_spoken_reply(tmp_path):
+    import httpx
+    from threading import Event
+    from core.voice import spoken_attachment
+
+    stop = Event()
+    stop.set()
+    with pytest.raises(InterruptedError):
+        spoken_attachment("Stop", stop)
+    sent = []
+
+    def fake(request):
+        assert request.url.path.endswith("/sendDocument")
+        assert b"spoken-reply.wav" in request.content and b"RIFF" in request.content
+        sent.append(len(request.content))
+        return httpx.Response(200, json={"ok": True})
+
+    e = Engine(Store(tmp_path))
+    bot = Bot(e, Owner(7, 7), "12345:" + "b" * 30, "Home", httpx.MockTransport(fake))
+    try:
+        result = bot.pool.submit(
+            bot.upload, "spoken-reply.wav", b"Your project is ready for review."
+        ).result(20)
+        assert "accepted" in result and sent[0] > 3200
+    finally:
+        bot.close()
+        e.pool.shutdown()
+        e.s.db.close()

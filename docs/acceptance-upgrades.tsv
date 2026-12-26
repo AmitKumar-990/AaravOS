@@ -1,0 +1,610 @@
+ID	Feature	Description	Implementation status	Source file	Test file	Verification method	Verification result	Evidence	Remaining blocker
+U4.1	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	OpenRouter	Live verified	core/routing.py	scripts/ui_latency.py	QML live OpenRouter	Live verified	Two greeting streams. Headers, first content and complete latency recorded.	Free capacity varies
+U4.2	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Groq	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.3	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Google Gemini	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.4	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Provider configuration.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.5	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Authentication status.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.6	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Connection health.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.7	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Model availability.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.8	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Model capabilities.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.9	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Current rate-limit information where available.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.10	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Last successful request.	Implemented but untested	core/routing.py	tests/test_reliability.py	Source review	Not yet tested	Health fields and circuit implementation	Exercise successive failures in UI
+U4.11	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Last failure reason.	Implemented but untested	core/routing.py	tests/test_reliability.py	Source review	Not yet tested	Health fields and circuit implementation	Exercise successive failures in UI
+U4.12	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Request latency.	Live verified	core/routing.py	scripts/ui_latency.py	QML live OpenRouter	Live verified	Two greeting streams. Headers, first content and complete latency recorded.	Free capacity varies
+U4.13	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Cooldown expiration.	Mock-tested	core/routing.py, main.py	scripts/ui_recovery.py	Qt with synthetic HTTP 429	Mock-tested	Two requests retained, one network attempt, positive cooldown and unchanged deadline.	Provider metadata dependent
+U4.14	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Consecutive failure count.	Implemented but untested	core/routing.py	tests/test_reliability.py	Source review	Not yet tested	Health fields and circuit implementation	Exercise successive failures in UI
+U4.15	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Supported context size.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.16	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Structured output support.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.17	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Tool-calling support.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.18	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Vision support.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.19	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Speech recognition support.	Partially implemented	core/voice.py, main.py	scripts/ui_recovery.py	Synthetic audio	Partial	Windows English transcript reached composer without auto-execution.	Physical speech test and Hindi/Hinglish recognition pending
+U4.20	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Free-tier eligibility.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.21	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	User-authorised data-sharing scope.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.22	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Task complexity.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.23	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Conversation requirements.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.24	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Coding requirements.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.25	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Tool-calling capabilities.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.26	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Vision requirements.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.27	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Provider availability.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.28	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Remaining free quota where observable.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.29	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Recent reliability.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.30	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Response latency.	Live verified	core/routing.py	scripts/ui_latency.py	QML live OpenRouter	Live verified	Two greeting streams. Headers, first content and complete latency recorded.	Free capacity varies
+U4.31	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	Context length.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U4.32	COMPLETE AI PROVIDER AND ROUTING REENGINEERING	User permissions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.1	HTTP 429 AND PROVIDER FAILURE HANDLING	HTTP 400	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.2	HTTP 429 AND PROVIDER FAILURE HANDLING	HTTP 401	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.3	HTTP 429 AND PROVIDER FAILURE HANDLING	HTTP 403	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.4	HTTP 429 AND PROVIDER FAILURE HANDLING	HTTP 404	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.5	HTTP 429 AND PROVIDER FAILURE HANDLING	HTTP 408	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.6	HTTP 429 AND PROVIDER FAILURE HANDLING	HTTP 429	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.7	HTTP 429 AND PROVIDER FAILURE HANDLING	HTTP 5xx	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.8	HTTP 429 AND PROVIDER FAILURE HANDLING	DNS failures	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.9	HTTP 429 AND PROVIDER FAILURE HANDLING	Connection failures	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.10	HTTP 429 AND PROVIDER FAILURE HANDLING	Network interruption	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.11	HTTP 429 AND PROVIDER FAILURE HANDLING	Request timeout	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.12	HTTP 429 AND PROVIDER FAILURE HANDLING	Invalid JSON	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.13	HTTP 429 AND PROVIDER FAILURE HANDLING	Empty model responses	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.14	HTTP 429 AND PROVIDER FAILURE HANDLING	Malformed structured responses	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.15	HTTP 429 AND PROVIDER FAILURE HANDLING	Streaming interruptions	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.16	HTTP 429 AND PROVIDER FAILURE HANDLING	Unsupported tool calls	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.17	HTTP 429 AND PROVIDER FAILURE HANDLING	Context length errors	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.18	HTTP 429 AND PROVIDER FAILURE HANDLING	Provider-specific error formats	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.19	HTTP 429 AND PROVIDER FAILURE HANDLING	Model unavailability	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.20	HTTP 429 AND PROVIDER FAILURE HANDLING	Schema validation failures	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.21	HTTP 429 AND PROVIDER FAILURE HANDLING	Bounded exponential backoff.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.22	HTTP 429 AND PROVIDER FAILURE HANDLING	Randomised retry jitter.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.23	HTTP 429 AND PROVIDER FAILURE HANDLING	Respect for Retry-After headers.	Mock-tested	core/routing.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_failures, test_schema_failure and test_lifecycle	Real failures vary by provider
+U5.24	HTTP 429 AND PROVIDER FAILURE HANDLING	Provider-specific cooldowns.	Mock-tested	core/routing.py, main.py	scripts/ui_recovery.py	Qt with synthetic HTTP 429	Mock-tested	Two requests retained, one network attempt, positive cooldown and unchanged deadline.	Provider metadata dependent
+U5.25	HTTP 429 AND PROVIDER FAILURE HANDLING	Request deadlines.	Partially implemented	core/store.py, core/intent.py	tests/test_fast_path.py	Bounded input and failure exclusion	Partial	No project or command history for greetings. Distinct response budget reasons.	Contextual follow-ups and strict transport deadline remain
+U5.26	HTTP 429 AND PROVIDER FAILURE HANDLING	Circuit breakers.	Implemented but untested	core/routing.py	tests/test_reliability.py	Source review	Not yet tested	Health fields and circuit implementation	Exercise successive failures in UI
+U5.27	HTTP 429 AND PROVIDER FAILURE HANDLING	Safe automatic fallback.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.28	HTTP 429 AND PROVIDER FAILURE HANDLING	Cancellation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.29	HTTP 429 AND PROVIDER FAILURE HANDLING	Persistent recovery state.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.30	HTTP 429 AND PROVIDER FAILURE HANDLING	Centralised exception classification.	Partially implemented	core/routing.py, core/engine.py	tests/test_reliability.py	Partial review	Incomplete	Bounded stream, provider_wait, explicit retry	Verify all transport stalls and UI recovery
+U5.31	HTTP 429 AND PROVIDER FAILURE HANDLING	Redacted diagnostic logging.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.32	HTTP 429 AND PROVIDER FAILURE HANDLING	Response parsing.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.33	HTTP 429 AND PROVIDER FAILURE HANDLING	Model selection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.34	HTTP 429 AND PROVIDER FAILURE HANDLING	Tool-call parsing.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.35	HTTP 429 AND PROVIDER FAILURE HANDLING	Schema validation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.36	HTTP 429 AND PROVIDER FAILURE HANDLING	Streaming processing.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.37	HTTP 429 AND PROVIDER FAILURE HANDLING	Provider configuration.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.38	HTTP 429 AND PROVIDER FAILURE HANDLING	Another application defect.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.39	HTTP 429 AND PROVIDER FAILURE HANDLING	Stop unnecessary repeated requests.	Mock-tested	core/routing.py, main.py	scripts/ui_recovery.py	Qt with synthetic HTTP 429	Mock-tested	Two requests retained, one network attempt, positive cooldown and unchanged deadline.	Provider metadata dependent
+U5.40	HTTP 429 AND PROVIDER FAILURE HANDLING	Clearly explain the temporary limitation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.41	HTTP 429 AND PROVIDER FAILURE HANDLING	Preserve the user's request.	Mock-tested	core/routing.py, main.py	scripts/ui_recovery.py	Qt with synthetic HTTP 429	Mock-tested	Two requests retained, one network attempt, positive cooldown and unchanged deadline.	Provider metadata dependent
+U5.42	HTTP 429 AND PROVIDER FAILURE HANDLING	Display the next retry time when known.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.43	HTTP 429 AND PROVIDER FAILURE HANDLING	Provide Retry and Cancel controls.	Partially implemented	core/routing.py, core/engine.py	tests/test_reliability.py	Partial review	Incomplete	Bounded stream, provider_wait, explicit retry	Verify all transport stalls and UI recovery
+U5.44	HTTP 429 AND PROVIDER FAILURE HANDLING	Continue available authorised deterministic local operations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U5.45	HTTP 429 AND PROVIDER FAILURE HANDLING	Do not leave the application indefinitely in Planning.	Partially implemented	core/routing.py, core/engine.py	tests/test_reliability.py	Partial review	Incomplete	Bounded stream, provider_wait, explicit retry	Verify all transport stalls and UI recovery
+U5.46	HTTP 429 AND PROVIDER FAILURE HANDLING	Do not execute stale side-effectful requests unexpectedly when connectivity returns.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U6.1	REDUCE UNNECESSARY AI API REQUESTS	Context window management.	Partially implemented	core/store.py, core/intent.py	tests/test_fast_path.py	Bounded input and failure exclusion	Partial	No project or command history for greetings. Distinct response budget reasons.	Contextual follow-ups and strict transport deadline remain
+U6.2	REDUCE UNNECESSARY AI API REQUESTS	Relevant memory retrieval.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U6.3	REDUCE UNNECESSARY AI API REQUESTS	Conversation summarisation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U6.4	REDUCE UNNECESSARY AI API REQUESTS	Token usage tracking where available.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U6.5	REDUCE UNNECESSARY AI API REQUESTS	Request deduplication.	Mock-tested	core/store.py, core/engine.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_lifecycle, duplicate across restart and cancellation	Verify additional input channels
+U6.6	REDUCE UNNECESSARY AI API REQUESTS	Safe response caching where appropriate.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U6.7	REDUCE UNNECESSARY AI API REQUESTS	Efficient tool descriptions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U6.8	REDUCE UNNECESSARY AI API REQUESTS	Task-specific tool selection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U6.9	REDUCE UNNECESSARY AI API REQUESTS	Avoidance of redundant planning requests.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U6.10	REDUCE UNNECESSARY AI API REQUESTS	Avoidance of repeated verification requests when local deterministic verification is sufficient.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.1	FIX DUPLICATE MESSAGE SUBMISSION	Open VS Code	Live verified	core/desktop.py	scripts/ui_latency.py	UI launch during simulated cooldown	Live verified	Calculator 719 ms, VS Code 1328 ms, visible windows verified.	
+U7.2	FIX DUPLICATE MESSAGE SUBMISSION	Increase volume to 50%	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.3	FIX DUPLICATE MESSAGE SUBMISSION	Search the internet for Python tutorials	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.4	FIX DUPLICATE MESSAGE SUBMISSION	QML button signals.	Live verified	app/Main.qml	tests/test_ui.py	Live execution	Live verified	Qt Enter and Send, one user turn before local denial. Synthetic credential, no network	
+U7.5	FIX DUPLICATE MESSAGE SUBMISSION	Enter key handlers.	Live verified	app/Main.qml	tests/test_ui.py	Live execution	Live verified	Qt Enter and Send, one user turn before local denial. Synthetic credential, no network	
+U7.6	FIX DUPLICATE MESSAGE SUBMISSION	Multiple signal connections.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.7	FIX DUPLICATE MESSAGE SUBMISSION	Python slot invocation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.8	FIX DUPLICATE MESSAGE SUBMISSION	Optimistic UI updates.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.9	FIX DUPLICATE MESSAGE SUBMISSION	Database persistence.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.10	FIX DUPLICATE MESSAGE SUBMISSION	Conversation model refresh.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.11	FIX DUPLICATE MESSAGE SUBMISSION	Scheduler retries.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.12	FIX DUPLICATE MESSAGE SUBMISSION	Task restoration.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.13	FIX DUPLICATE MESSAGE SUBMISSION	Reconnection logic.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.14	FIX DUPLICATE MESSAGE SUBMISSION	Internal message duplication.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U7.15	FIX DUPLICATE MESSAGE SUBMISSION	Unique client message ID.	Mock-tested	core/store.py, core/engine.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_lifecycle, duplicate across restart and cancellation	Verify additional input channels
+U7.16	FIX DUPLICATE MESSAGE SUBMISSION	Unique request ID.	Mock-tested	core/store.py, core/engine.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_lifecycle, duplicate across restart and cancellation	Verify additional input channels
+U7.17	FIX DUPLICATE MESSAGE SUBMISSION	Associated conversation ID.	Mock-tested	core/store.py, core/engine.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_lifecycle, duplicate across restart and cancellation	Verify additional input channels
+U7.18	FIX DUPLICATE MESSAGE SUBMISSION	Associated task ID where applicable.	Mock-tested	core/store.py, core/engine.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_lifecycle, duplicate across restart and cancellation	Verify additional input channels
+U7.19	FIX DUPLICATE MESSAGE SUBMISSION	Creation timestamp.	Mock-tested	core/store.py, core/engine.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_lifecycle, duplicate across restart and cancellation	Verify additional input channels
+U7.20	FIX DUPLICATE MESSAGE SUBMISSION	Current delivery state.	Mock-tested	core/store.py, core/engine.py	tests/test_reliability.py	Simulated HTTP	Mock-tested	test_lifecycle, duplicate across restart and cancellation	Verify additional input channels
+U8.1	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Created	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.2	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Queued	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.3	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Planning	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.4	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Awaiting approval	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.5	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Executing	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.6	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Verifying	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.7	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Streaming response	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.8	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Waiting for provider	Partially implemented	core/routing.py, core/engine.py	tests/test_reliability.py	Partial review	Incomplete	Bounded stream, provider_wait, explicit retry	Verify all transport stalls and UI recovery
+U8.9	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Retry scheduled	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.10	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Paused by user	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.11	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Completed	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.12	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Failed	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.13	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Cancelled	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.14	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Interrupted	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.15	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	A response.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.16	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	A verified execution result.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.17	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	A clear error.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.18	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	An actionable approval request.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.19	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	A recoverable waiting state with explanation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.20	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	A cancellation acknowledgement.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.21	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Per-task cancellation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.22	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Pause and resume.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.23	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Retry failed tasks.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.24	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Cancel pending tasks.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.25	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Clear completed task history.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.26	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Review interrupted tasks.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.27	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Safe recovery after restart.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.28	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Task-specific execution deadlines.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U8.29	FIX CHAT STATE AND TASK QUEUE MANAGEMENT	Responsive emergency stop.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U9.1	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	Assistant name: Aarav	Live verified	core/identity.py	scripts/live_workflows.py	Live execution	Live verified	OpenRouter greeting after role separation, synthetic Amit profile	Other models and languages still require sampling
+U9.2	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	Application name: AaravOS	Live verified	core/identity.py	scripts/live_workflows.py	Live execution	Live verified	OpenRouter greeting after role separation, synthetic Amit profile	Other models and languages still require sampling
+U9.3	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	User preferred name: Amit, when configured	Live verified	core/identity.py	scripts/live_workflows.py	Live execution	Live verified	OpenRouter greeting after role separation, synthetic Amit profile	Other models and languages still require sampling
+U9.4	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	User communication preferences	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U9.5	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	User language preferences	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U9.6	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	Assistant personality	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U9.7	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	Current conversation context	Partially implemented	core/store.py, core/intent.py	tests/test_fast_path.py	Bounded input and failure exclusion	Partial	No project or command history for greetings. Distinct response budget reasons.	Contextual follow-ups and strict transport deadline remain
+U9.8	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	Project context	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U9.9	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	Available tools	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U9.10	FIX AI IDENTITY, PERSONALITY AND CONVERSATION QUALITY	Actual execution capabilities	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U10.1	MULTILINGUAL INTELLIGENCE	English.	Live verified	core/identity.py	scripts/live_workflows.py	Live execution	Live verified	OpenRouter greeting after role separation, synthetic Amit profile	Other models and languages still require sampling
+U10.2	MULTILINGUAL INTELLIGENCE	Hindi.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U10.3	MULTILINGUAL INTELLIGENCE	Hinglish.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U10.4	MULTILINGUAL INTELLIGENCE	Desktop chat.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U10.5	MULTILINGUAL INTELLIGENCE	Voice assistant.	Partially implemented	core/voice.py, main.py	scripts/ui_recovery.py	Synthetic audio	Partial	Windows English transcript reached composer without auto-execution.	Physical speech test and Hindi/Hinglish recognition pending
+U10.6	MULTILINGUAL INTELLIGENCE	Telegram.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U10.7	MULTILINGUAL INTELLIGENCE	Task completion messages.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U10.8	MULTILINGUAL INTELLIGENCE	Error explanations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U10.9	MULTILINGUAL INTELLIGENCE	Approval dialogs where supported.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.1	COMPLETE CHAT INTERFACE REDESIGN	Right aligned.	Live verified	app/Main.qml	scripts/screens.py	Live execution	Live verified	docs/screens/upgrade/Chat.png	
+U11.2	COMPLETE CHAT INTERFACE REDESIGN	Distinct amber or warm charcoal bubbles.	Live verified	app/Main.qml	scripts/screens.py	Live execution	Live verified	docs/screens/upgrade/Chat.png	
+U11.3	COMPLETE CHAT INTERFACE REDESIGN	Readable typography.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.4	COMPLETE CHAT INTERFACE REDESIGN	Appropriate maximum width.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.5	COMPLETE CHAT INTERFACE REDESIGN	Rounded corners.	Live verified	app/Main.qml	scripts/screens.py	Live execution	Live verified	docs/screens/upgrade/Chat.png	
+U11.6	COMPLETE CHAT INTERFACE REDESIGN	Subtle timestamps.	Live verified	app/Main.qml	scripts/screens.py	Live execution	Live verified	docs/screens/upgrade/Chat.png	
+U11.7	COMPLETE CHAT INTERFACE REDESIGN	Copy and edit controls.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U11.8	COMPLETE CHAT INTERFACE REDESIGN	Left aligned.	Live verified	app/Main.qml	scripts/screens.py	Live execution	Live verified	docs/screens/upgrade/Chat.png	
+U11.9	COMPLETE CHAT INTERFACE REDESIGN	AaravOS avatar.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.10	COMPLETE CHAT INTERFACE REDESIGN	Dark elevated message surface.	Live verified	app/Main.qml	scripts/screens.py	Live execution	Live verified	docs/screens/upgrade/Chat.png	
+U11.11	COMPLETE CHAT INTERFACE REDESIGN	Readable and responsive typography.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.12	COMPLETE CHAT INTERFACE REDESIGN	Markdown formatting.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.13	COMPLETE CHAT INTERFACE REDESIGN	Paragraph spacing.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.14	COMPLETE CHAT INTERFACE REDESIGN	Lists and tables.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.15	COMPLETE CHAT INTERFACE REDESIGN	Syntax-highlighted code blocks.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.16	COMPLETE CHAT INTERFACE REDESIGN	Copy code buttons.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.17	COMPLETE CHAT INTERFACE REDESIGN	Streaming responses where supported.	Implemented but untested	app/Main.qml, core/routing.py	scripts/ui_latency.py	Source review	Not yet tested	Plain response stream visible while planning.	Measure first visible paint
+U11.18	COMPLETE CHAT INTERFACE REDESIGN	Retry and regenerate controls.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U11.19	COMPLETE CHAT INTERFACE REDESIGN	MODEL	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.20	COMPLETE CHAT INTERFACE REDESIGN	PROPOSAL	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.21	COMPLETE CHAT INTERFACE REDESIGN	WORKSPACE	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.22	COMPLETE CHAT INTERFACE REDESIGN	PREFERENCE	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.23	COMPLETE CHAT INTERFACE REDESIGN	SYSTEM	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.24	COMPLETE CHAT INTERFACE REDESIGN	Raw JSON tool calls	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.25	COMPLETE CHAT INTERFACE REDESIGN	Internal execution metadata	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.26	COMPLETE CHAT INTERFACE REDESIGN	Raw provider responses	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.27	COMPLETE CHAT INTERFACE REDESIGN	Exception stack traces	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.28	COMPLETE CHAT INTERFACE REDESIGN	Internal database identifiers	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.29	COMPLETE CHAT INTERFACE REDESIGN	Debugging information	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.30	COMPLETE CHAT INTERFACE REDESIGN	Application	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.31	COMPLETE CHAT INTERFACE REDESIGN	Execution duration	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.32	COMPLETE CHAT INTERFACE REDESIGN	Verification evidence	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.33	COMPLETE CHAT INTERFACE REDESIGN	Timestamp	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.34	COMPLETE CHAT INTERFACE REDESIGN	Typing indicators.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.35	COMPLETE CHAT INTERFACE REDESIGN	Streaming indicators.	Implemented but untested	app/Main.qml, core/routing.py	scripts/ui_latency.py	Source review	Not yet tested	Plain response stream visible while planning.	Measure first visible paint
+U11.36	COMPLETE CHAT INTERFACE REDESIGN	Message timestamps.	Live verified	app/Main.qml	scripts/screens.py	Live execution	Live verified	docs/screens/upgrade/Chat.png	
+U11.37	COMPLETE CHAT INTERFACE REDESIGN	Copy response.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.38	COMPLETE CHAT INTERFACE REDESIGN	Edit user message.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.39	COMPLETE CHAT INTERFACE REDESIGN	Regenerate response.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.40	COMPLETE CHAT INTERFACE REDESIGN	Retry failed request.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U11.41	COMPLETE CHAT INTERFACE REDESIGN	Stop generation.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U11.42	COMPLETE CHAT INTERFACE REDESIGN	Scroll to latest message.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.43	COMPLETE CHAT INTERFACE REDESIGN	Search conversation.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U11.44	COMPLETE CHAT INTERFACE REDESIGN	Accessible selection and copying.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.45	COMPLETE CHAT INTERFACE REDESIGN	Attachment previews.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.46	COMPLETE CHAT INTERFACE REDESIGN	Clear error cards.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U11.47	COMPLETE CHAT INTERFACE REDESIGN	Empty conversation welcome screen.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.1	REDESIGN THE CHAT HEADER AND COMPOSER	Compact conversation title.	Live verified	app/Main.qml	scripts/screens.py	Live execution	Live verified	docs/screens/upgrade/Chat.png	
+U12.2	REDESIGN THE CHAT HEADER AND COMPOSER	New chat button.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.3	REDESIGN THE CHAT HEADER AND COMPOSER	Conversation history drawer.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.4	REDESIGN THE CHAT HEADER AND COMPOSER	Rename conversation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.5	REDESIGN THE CHAT HEADER AND COMPOSER	Delete conversation with confirmation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.6	REDESIGN THE CHAT HEADER AND COMPOSER	Search conversation history.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.7	REDESIGN THE CHAT HEADER AND COMPOSER	Pinned conversations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.8	REDESIGN THE CHAT HEADER AND COMPOSER	Export conversation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.9	REDESIGN THE CHAT HEADER AND COMPOSER	Conversation options menu.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.10	REDESIGN THE CHAT HEADER AND COMPOSER	Rounded premium input container.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.11	REDESIGN THE CHAT HEADER AND COMPOSER	Attachment button.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.12	REDESIGN THE CHAT HEADER AND COMPOSER	Multiline input.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U12.13	REDESIGN THE CHAT HEADER AND COMPOSER	Microphone button.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.14	REDESIGN THE CHAT HEADER AND COMPOSER	Reactive recording waveform.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.15	REDESIGN THE CHAT HEADER AND COMPOSER	Send button.	Live verified	app/Main.qml	tests/test_ui.py	Live execution	Live verified	Qt Enter and Send, one user turn before local denial. Synthetic credential, no network	
+U12.16	REDESIGN THE CHAT HEADER AND COMPOSER	Stop button during generation.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U12.17	REDESIGN THE CHAT HEADER AND COMPOSER	Keyboard shortcuts.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.18	REDESIGN THE CHAT HEADER AND COMPOSER	Enter to send.	Live verified	app/Main.qml	tests/test_ui.py	Live execution	Live verified	Qt Enter and Send, one user turn before local denial. Synthetic credential, no network	
+U12.19	REDESIGN THE CHAT HEADER AND COMPOSER	Shift+Enter for a new line.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U12.20	REDESIGN THE CHAT HEADER AND COMPOSER	Automatic input height adjustment.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U12.21	REDESIGN THE CHAT HEADER AND COMPOSER	Draft persistence.	Implemented but untested	app/Main.qml, main.py	tests/test_ui.py	Source review	Not yet tested	UI controls or bindings present	Dedicated interaction coverage pending
+U12.22	REDESIGN THE CHAT HEADER AND COMPOSER	Clear recording and mute indicators.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.1	COMPLETE MEMORY SYSTEM REDESIGN	Personal information.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.2	COMPLETE MEMORY SYSTEM REDESIGN	User preferences.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.3	COMPLETE MEMORY SYSTEM REDESIGN	Conversations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.4	COMPLETE MEMORY SYSTEM REDESIGN	Projects.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.5	COMPLETE MEMORY SYSTEM REDESIGN	Coding preferences.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.6	COMPLETE MEMORY SYSTEM REDESIGN	Important decisions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.7	COMPLETE MEMORY SYSTEM REDESIGN	Frequently used applications.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.8	COMPLETE MEMORY SYSTEM REDESIGN	Approved workspace locations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.9	COMPLETE MEMORY SYSTEM REDESIGN	Task history.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.10	COMPLETE MEMORY SYSTEM REDESIGN	Long-term memories.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.11	COMPLETE MEMORY SYSTEM REDESIGN	Conversation summaries.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.12	COMPLETE MEMORY SYSTEM REDESIGN	Natural-language memory search.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.13	COMPLETE MEMORY SYSTEM REDESIGN	Category filters.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.14	COMPLETE MEMORY SYSTEM REDESIGN	Memory cards.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.15	COMPLETE MEMORY SYSTEM REDESIGN	Human-readable titles.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.16	COMPLETE MEMORY SYSTEM REDESIGN	Edit memory.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.17	COMPLETE MEMORY SYSTEM REDESIGN	Delete memory.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.18	COMPLETE MEMORY SYSTEM REDESIGN	Pin important memory.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.19	COMPLETE MEMORY SYSTEM REDESIGN	Forget specific information.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.20	COMPLETE MEMORY SYSTEM REDESIGN	Export retained memory.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.21	COMPLETE MEMORY SYSTEM REDESIGN	Clear selected memory categories.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.22	COMPLETE MEMORY SYSTEM REDESIGN	View memory source and timestamp.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.23	COMPLETE MEMORY SYSTEM REDESIGN	Control what is remembered.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.24	COMPLETE MEMORY SYSTEM REDESIGN	Conversation history.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.25	COMPLETE MEMORY SYSTEM REDESIGN	User facts.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.26	COMPLETE MEMORY SYSTEM REDESIGN	AI-generated summaries.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.27	COMPLETE MEMORY SYSTEM REDESIGN	Tool execution records.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.28	COMPLETE MEMORY SYSTEM REDESIGN	Temporary task context.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U13.29	COMPLETE MEMORY SYSTEM REDESIGN	Authoritative user preferences.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.1	COMPLETE A028 AND A060	Tool name.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.2	COMPLETE A028 AND A060	Task ID.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.3	COMPLETE A028 AND A060	Success state.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.4	COMPLETE A028 AND A060	Execution status.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.5	COMPLETE A028 AND A060	Validated arguments summary.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.6	COMPLETE A028 AND A060	Start and completion timestamps.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.7	COMPLETE A028 AND A060	Human-readable result.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.8	COMPLETE A028 AND A060	Verification method.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.9	COMPLETE A028 AND A060	Verification evidence.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.10	COMPLETE A028 AND A060	Error classification.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.11	COMPLETE A028 AND A060	Retry eligibility.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U14.12	COMPLETE A028 AND A060	Rollback availability.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.1	GENUINE DESKTOP AUTOMATION	Application discovery.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.2	GENUINE DESKTOP AUTOMATION	Application launching.	Live verified	core/desktop.py	scripts/ui_latency.py	UI launch during simulated cooldown	Live verified	Calculator 719 ms, VS Code 1328 ms, visible windows verified.	
+U15.3	GENUINE DESKTOP AUTOMATION	Application switching.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.4	GENUINE DESKTOP AUTOMATION	Window management.	Live verified	core/lifecycle.py	scripts/local_ui.py	QML approvals and Win32 postconditions	Live verified	docs/OfflineFlow.json Calculator focus, minimize, maximize, restore, close. VS Code minimize and restore after startup.	VS Code title changes can invalidate early approvals.
+U15.5	GENUINE DESKTOP AUTOMATION	Visible mouse movement.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.6	GENUINE DESKTOP AUTOMATION	Keyboard typing.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.7	GENUINE DESKTOP AUTOMATION	Button interaction.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.8	GENUINE DESKTOP AUTOMATION	Menu navigation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.9	GENUINE DESKTOP AUTOMATION	Clipboard management.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.10	GENUINE DESKTOP AUTOMATION	Volume control.	Live verified	core/volume.py	scripts/live_workflows.py	Live execution	Live verified	Endpoint changed to 50%, read back and restored	Natural language path pending
+U15.11	GENUINE DESKTOP AUTOMATION	Supported brightness control.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.12	GENUINE DESKTOP AUTOMATION	Screenshot capture.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.13	GENUINE DESKTOP AUTOMATION	Windows accessibility inspection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.14	GENUINE DESKTOP AUTOMATION	Screen-aware interaction.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.15	GENUINE DESKTOP AUTOMATION	File Explorer workflows.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.16	GENUINE DESKTOP AUTOMATION	Multi-step application workflows.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.17	GENUINE DESKTOP AUTOMATION	Open Notepad and type Hello Amit.	Live verified	core/intent.py, core/engine.py	scripts/ui_latency.py	Approved desktop actions in Qt	Live verified	Notepad readback 578 ms, volume readback 562 ms, original scalar restored.	
+U15.18	GENUINE DESKTOP AUTOMATION	Open Calculator and calculate 250 multiplied by 12.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.19	GENUINE DESKTOP AUTOMATION	Open VS Code and create a Python project.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.20	GENUINE DESKTOP AUTOMATION	Set system volume to 50%.	Live verified	core/intent.py, core/engine.py	scripts/ui_latency.py	Approved desktop actions in Qt	Live verified	Notepad readback 578 ms, volume readback 562 ms, original scalar restored.	
+U15.21	GENUINE DESKTOP AUTOMATION	Open File Explorer and locate an authorised project.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U15.22	GENUINE DESKTOP AUTOMATION	Create and save a text document.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.1	ADVANCED AUTONOMOUS CODING AGENT	Understanding development requirements.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.2	ADVANCED AUTONOMOUS CODING AGENT	Inspecting existing repositories.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.3	ADVANCED AUTONOMOUS CODING AGENT	Reading project structures.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.4	ADVANCED AUTONOMOUS CODING AGENT	Understanding dependencies.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.5	ADVANCED AUTONOMOUS CODING AGENT	Creating development plans.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.6	ADVANCED AUTONOMOUS CODING AGENT	Generating complete folder structures.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.7	ADVANCED AUTONOMOUS CODING AGENT	Creating multiple source files.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.8	ADVANCED AUTONOMOUS CODING AGENT	Editing existing source files.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.9	ADVANCED AUTONOMOUS CODING AGENT	Producing safe code patches.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.10	ADVANCED AUTONOMOUS CODING AGENT	Installing approved dependencies.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.11	ADVANCED AUTONOMOUS CODING AGENT	Running authorised terminal commands.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.12	ADVANCED AUTONOMOUS CODING AGENT	Running development servers.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.13	ADVANCED AUTONOMOUS CODING AGENT	Analysing terminal output.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.14	ADVANCED AUTONOMOUS CODING AGENT	Detecting build errors.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.15	ADVANCED AUTONOMOUS CODING AGENT	Generating tests.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.16	ADVANCED AUTONOMOUS CODING AGENT	Running tests.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.17	ADVANCED AUTONOMOUS CODING AGENT	Attempting bounded automatic repairs.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.18	ADVANCED AUTONOMOUS CODING AGENT	Retesting after repairs.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.19	ADVANCED AUTONOMOUS CODING AGENT	Inspecting browser-rendered applications.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.20	ADVANCED AUTONOMOUS CODING AGENT	Capturing screenshots.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.21	ADVANCED AUTONOMOUS CODING AGENT	Generating documentation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.22	ADVANCED AUTONOMOUS CODING AGENT	Managing Git repositories.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.23	ADVANCED AUTONOMOUS CODING AGENT	Creating backups and restoring previous versions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.24	ADVANCED AUTONOMOUS CODING AGENT	Reporting modified files and verification evidence.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.25	ADVANCED AUTONOMOUS CODING AGENT	Visual Studio Code.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.26	ADVANCED AUTONOMOUS CODING AGENT	Google Antigravity.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.27	ADVANCED AUTONOMOUS CODING AGENT	Git.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.28	ADVANCED AUTONOMOUS CODING AGENT	GitHub.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.29	ADVANCED AUTONOMOUS CODING AGENT	Active project.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.30	ADVANCED AUTONOMOUS CODING AGENT	Current development objective.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.31	ADVANCED AUTONOMOUS CODING AGENT	File explorer.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.32	ADVANCED AUTONOMOUS CODING AGENT	Modified files.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.33	ADVANCED AUTONOMOUS CODING AGENT	Code diff.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.34	ADVANCED AUTONOMOUS CODING AGENT	Terminal output.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.35	ADVANCED AUTONOMOUS CODING AGENT	Build status.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.36	ADVANCED AUTONOMOUS CODING AGENT	Test results.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.37	ADVANCED AUTONOMOUS CODING AGENT	Current execution step.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.38	ADVANCED AUTONOMOUS CODING AGENT	Approval requests.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U16.39	ADVANCED AUTONOMOUS CODING AGENT	Pause, resume and cancel.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.1	ADVANCED SCREEN AWARENESS	Windows accessibility interfaces.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.2	ADVANCED SCREEN AWARENESS	Screenshot capture.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.3	ADVANCED SCREEN AWARENESS	Windows OCR.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.4	ADVANCED SCREEN AWARENESS	Approved cloud vision providers.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.5	ADVANCED SCREEN AWARENESS	UI element detection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.6	ADVANCED SCREEN AWARENESS	Application context.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.7	ADVANCED SCREEN AWARENESS	Post-action verification.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.8	ADVANCED SCREEN AWARENESS	What is currently visible on my screen?	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.9	ADVANCED SCREEN AWARENESS	Explain this application error.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.10	ADVANCED SCREEN AWARENESS	Find the Save button.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.11	ADVANCED SCREEN AWARENESS	Read the selected document.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.12	ADVANCED SCREEN AWARENESS	Identify the current coding error.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U17.13	ADVANCED SCREEN AWARENESS	Navigate to application settings.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.1	ADVANCED BROWSER AND INTERNET AGENT	Internet search.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.2	ADVANCED BROWSER AND INTERNET AGENT	Source-linked research.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.3	ADVANCED BROWSER AND INTERNET AGENT	Multiple-source comparison.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.4	ADVANCED BROWSER AND INTERNET AGENT	Website navigation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.5	ADVANCED BROWSER AND INTERNET AGENT	Tab management.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.6	ADVANCED BROWSER AND INTERNET AGENT	Public information extraction.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.7	ADVANCED BROWSER AND INTERNET AGENT	Article summarisation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.8	ADVANCED BROWSER AND INTERNET AGENT	Structured data extraction.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.9	ADVANCED BROWSER AND INTERNET AGENT	Approved downloads.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.10	ADVANCED BROWSER AND INTERNET AGENT	Form filling.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.11	ADVANCED BROWSER AND INTERNET AGENT	Authenticated workflows where supported.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.12	ADVANCED BROWSER AND INTERNET AGENT	Page state verification.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U18.13	ADVANCED BROWSER AND INTERNET AGENT	Browser error recovery.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.1	COMPLETE VOICE ASSISTANT EXPERIENCE	Hey Aarav wake word.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.2	COMPLETE VOICE ASSISTANT EXPERIENCE	Hey Jarvis wake word where supported.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.3	COMPLETE VOICE ASSISTANT EXPERIENCE	Push-to-talk.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.4	COMPLETE VOICE ASSISTANT EXPERIENCE	Microphone selection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.5	COMPLETE VOICE ASSISTANT EXPERIENCE	Audio input diagnostics.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.6	COMPLETE VOICE ASSISTANT EXPERIENCE	Voice activity detection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.7	COMPLETE VOICE ASSISTANT EXPERIENCE	Automatic end-of-speech detection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.8	COMPLETE VOICE ASSISTANT EXPERIENCE	Cloud speech recognition.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.9	COMPLETE VOICE ASSISTANT EXPERIENCE	Natural speech output.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.10	COMPLETE VOICE ASSISTANT EXPERIENCE	English, Hindi and Hinglish interaction.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.11	COMPLETE VOICE ASSISTANT EXPERIENCE	Voice speed controls.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.12	COMPLETE VOICE ASSISTANT EXPERIENCE	Voice selection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.13	COMPLETE VOICE ASSISTANT EXPERIENCE	Speech interruption.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.14	COMPLETE VOICE ASSISTANT EXPERIENCE	Microphone mute.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.15	COMPLETE VOICE ASSISTANT EXPERIENCE	Voice output mute.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.16	COMPLETE VOICE ASSISTANT EXPERIENCE	Actual microphone waveform.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.17	COMPLETE VOICE ASSISTANT EXPERIENCE	Conversation continuity.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.18	COMPLETE VOICE ASSISTANT EXPERIENCE	Voice command history.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U19.19	COMPLETE VOICE ASSISTANT EXPERIENCE	Visual listening indicators.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.1	COMPLETE TELEGRAM REMOTE ASSISTANT	Bot configuration.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.2	COMPLETE TELEGRAM REMOTE ASSISTANT	Connection testing.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.3	COMPLETE TELEGRAM REMOTE ASSISTANT	Authorised numeric user IDs.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.4	COMPLETE TELEGRAM REMOTE ASSISTANT	Authorised chat IDs.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.5	COMPLETE TELEGRAM REMOTE ASSISTANT	Text commands.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.6	COMPLETE TELEGRAM REMOTE ASSISTANT	Voice note transcription.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.7	COMPLETE TELEGRAM REMOTE ASSISTANT	Optional audio responses.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.8	COMPLETE TELEGRAM REMOTE ASSISTANT	Shared conversation memory.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.9	COMPLETE TELEGRAM REMOTE ASSISTANT	Remote task creation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.10	COMPLETE TELEGRAM REMOTE ASSISTANT	Remote coding requests.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.11	COMPLETE TELEGRAM REMOTE ASSISTANT	Live task progress.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.12	COMPLETE TELEGRAM REMOTE ASSISTANT	Screenshots with permission.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.13	COMPLETE TELEGRAM REMOTE ASSISTANT	File delivery.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.14	COMPLETE TELEGRAM REMOTE ASSISTANT	Approval requests.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.15	COMPLETE TELEGRAM REMOTE ASSISTANT	Completion notifications.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.16	COMPLETE TELEGRAM REMOTE ASSISTANT	Failure notifications.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.17	COMPLETE TELEGRAM REMOTE ASSISTANT	Task cancellation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.18	COMPLETE TELEGRAM REMOTE ASSISTANT	Computer status.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U20.19	COMPLETE TELEGRAM REMOTE ASSISTANT	Reconnection and recovery.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.1	COMPLETE MULTI-AGENT INTELLIGENCE	General reasoning.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.2	COMPLETE MULTI-AGENT INTELLIGENCE	Coding.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.3	COMPLETE MULTI-AGENT INTELLIGENCE	Debugging.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.4	COMPLETE MULTI-AGENT INTELLIGENCE	Desktop automation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.5	COMPLETE MULTI-AGENT INTELLIGENCE	Browser automation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.6	COMPLETE MULTI-AGENT INTELLIGENCE	Research.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.7	COMPLETE MULTI-AGENT INTELLIGENCE	File management.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.8	COMPLETE MULTI-AGENT INTELLIGENCE	Document generation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.9	COMPLETE MULTI-AGENT INTELLIGENCE	Screen understanding.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.10	COMPLETE MULTI-AGENT INTELLIGENCE	Memory.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.11	COMPLETE MULTI-AGENT INTELLIGENCE	Scheduling.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.12	COMPLETE MULTI-AGENT INTELLIGENCE	Communication.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.13	COMPLETE MULTI-AGENT INTELLIGENCE	System monitoring.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.14	COMPLETE MULTI-AGENT INTELLIGENCE	Email and calendar.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.15	COMPLETE MULTI-AGENT INTELLIGENCE	Dynamic tool selection.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.16	COMPLETE MULTI-AGENT INTELLIGENCE	Task decomposition.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.17	COMPLETE MULTI-AGENT INTELLIGENCE	Dependency-aware planning.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.18	COMPLETE MULTI-AGENT INTELLIGENCE	Typed agent inputs and outputs.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.19	COMPLETE MULTI-AGENT INTELLIGENCE	Resource-aware scheduling.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.20	COMPLETE MULTI-AGENT INTELLIGENCE	Per-agent execution budgets.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.21	COMPLETE MULTI-AGENT INTELLIGENCE	Permission revalidation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.22	COMPLETE MULTI-AGENT INTELLIGENCE	Adaptive replanning.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.23	COMPLETE MULTI-AGENT INTELLIGENCE	Failure recovery.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.24	COMPLETE MULTI-AGENT INTELLIGENCE	Shared task context.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.25	COMPLETE MULTI-AGENT INTELLIGENCE	Progress reporting.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.26	COMPLETE MULTI-AGENT INTELLIGENCE	Independent outcome verification.	Partially implemented	main.py, core/store.py, core/results.py	tests/test_scheduler.py	Regression	Partial	Adaptive polling, due index, readback gates.	Long soak and additional postconditions pending
+U21.27	COMPLETE MULTI-AGENT INTELLIGENCE	Persistent checkpoints.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.28	COMPLETE MULTI-AGENT INTELLIGENCE	Safe rollback.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U21.29	COMPLETE MULTI-AGENT INTELLIGENCE	Cancellation propagation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.1	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Strict Mode.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.2	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Smart Mode.	Mock-tested	core/permissions.py	tests/test_fast_path.py	Isolated DPAPI restart and mocked provider	Mock-tested	Ordinary chat persists across restart. Sensitive request requires review.	Personal profile untouched
+U22.3	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Autonomous Mode.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.4	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Normal conversation.	Mock-tested	core/permissions.py	tests/test_fast_path.py	Isolated DPAPI restart and mocked provider	Mock-tested	Ordinary chat persists across restart. Sensitive request requires review.	Personal profile untouched
+U22.5	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Trusted application launching.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.6	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	System monitoring.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.7	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Volume adjustment.	Live verified	core/intent.py, core/engine.py	scripts/ui_latency.py	Approved desktop actions in Qt	Live verified	Notepad readback 578 ms, volume readback 562 ms, original scalar restored.	
+U22.8	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Approved workspace operations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.9	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Approved internet research.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.10	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Destructive operations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.11	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Sensitive file transmission.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.12	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Administrator operations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.13	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Software installation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.14	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	External communication.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.15	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Account modifications.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.16	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Git pushes.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.17	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Irreversible actions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.18	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Approve once.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.19	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Allow for this session.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.20	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Always allow this specific low-risk scope.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.21	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Deny.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.22	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Revoke permissions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.23	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Reset permissions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U22.24	IMPROVE PERMISSIONS WITHOUT UNNECESSARY INTERRUPTIONS	Permission history.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.1	COMPLETE CINEMATIC UI AND UX REDESIGN	Futuristic cinematic HUD.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.2	COMPLETE CINEMATIC UI AND UX REDESIGN	Deep black backgrounds.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.3	COMPLETE CINEMATIC UI AND UX REDESIGN	Amber and golden highlights.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.4	COMPLETE CINEMATIC UI AND UX REDESIGN	Subtle illuminated borders.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.5	COMPLETE CINEMATIC UI AND UX REDESIGN	Angular panel corners.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.6	COMPLETE CINEMATIC UI AND UX REDESIGN	Premium navigation icons.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.7	COMPLETE CINEMATIC UI AND UX REDESIGN	Controlled glow.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.8	COMPLETE CINEMATIC UI AND UX REDESIGN	Layered digital graphics.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.9	COMPLETE CINEMATIC UI AND UX REDESIGN	Clean typography.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.10	COMPLETE CINEMATIC UI AND UX REDESIGN	Generous readable spacing.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.11	COMPLETE CINEMATIC UI AND UX REDESIGN	Smooth transitions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.12	COMPLETE CINEMATIC UI AND UX REDESIGN	Functional animations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.13	COMPLETE CINEMATIC UI AND UX REDESIGN	Clear visual hierarchy.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.14	COMPLETE CINEMATIC UI AND UX REDESIGN	Orbitron for branding.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.15	COMPLETE CINEMATIC UI AND UX REDESIGN	Rajdhani for technical headings.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.16	COMPLETE CINEMATIC UI AND UX REDESIGN	Inter for body text.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.17	COMPLETE CINEMATIC UI AND UX REDESIGN	Custom title bar.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.18	COMPLETE CINEMATIC UI AND UX REDESIGN	Window controls.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.19	COMPLETE CINEMATIC UI AND UX REDESIGN	Sidebar navigation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.20	COMPLETE CINEMATIC UI AND UX REDESIGN	Selected and hover states.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.21	COMPLETE CINEMATIC UI AND UX REDESIGN	Tooltips.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.22	COMPLETE CINEMATIC UI AND UX REDESIGN	Scrollbars.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.23	COMPLETE CINEMATIC UI AND UX REDESIGN	Dropdown menus.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.24	COMPLETE CINEMATIC UI AND UX REDESIGN	Text inputs.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.25	COMPLETE CINEMATIC UI AND UX REDESIGN	Buttons.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.26	COMPLETE CINEMATIC UI AND UX REDESIGN	Dialogs.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.27	COMPLETE CINEMATIC UI AND UX REDESIGN	Confirmation windows.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.28	COMPLETE CINEMATIC UI AND UX REDESIGN	Loading indicators.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.29	COMPLETE CINEMATIC UI AND UX REDESIGN	Error messages.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.30	COMPLETE CINEMATIC UI AND UX REDESIGN	Settings controls.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.31	COMPLETE CINEMATIC UI AND UX REDESIGN	Notification cards.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.32	COMPLETE CINEMATIC UI AND UX REDESIGN	1280 x 720.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.33	COMPLETE CINEMATIC UI AND UX REDESIGN	1366 x 768.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.34	COMPLETE CINEMATIC UI AND UX REDESIGN	1920 x 1080.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U23.35	COMPLETE CINEMATIC UI AND UX REDESIGN	100%, 125% and 150% Windows scaling.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.1	IMPROVE APPLICATION NAVIGATION	Dashboard	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.2	IMPROVE APPLICATION NAVIGATION	Chat	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.3	IMPROVE APPLICATION NAVIGATION	Voice Assistant	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.4	IMPROVE APPLICATION NAVIGATION	Live Activity	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.5	IMPROVE APPLICATION NAVIGATION	Coding Agent	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.6	IMPROVE APPLICATION NAVIGATION	Automation	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.7	IMPROVE APPLICATION NAVIGATION	Browser and Research	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.8	IMPROVE APPLICATION NAVIGATION	Screen Vision	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.9	IMPROVE APPLICATION NAVIGATION	File Manager	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.10	IMPROVE APPLICATION NAVIGATION	App Launcher	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.11	IMPROVE APPLICATION NAVIGATION	Documents	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.12	IMPROVE APPLICATION NAVIGATION	Telegram	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.13	IMPROVE APPLICATION NAVIGATION	Email and Calendar	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.14	IMPROVE APPLICATION NAVIGATION	Reminders	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.15	IMPROVE APPLICATION NAVIGATION	Memory	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.16	IMPROVE APPLICATION NAVIGATION	System Monitor	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.17	IMPROVE APPLICATION NAVIGATION	Permissions and Security	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U24.18	IMPROVE APPLICATION NAVIGATION	Settings	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.1	REDESIGN SYSTEM STATUS AND RECENT TASKS	Opening VS Code — Completed	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.2	REDESIGN SYSTEM STATUS AND RECENT TASKS	Python tutorial research — Waiting for provider	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.3	REDESIGN SYSTEM STATUS AND RECENT TASKS	Creating calculator website — Running	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.4	REDESIGN SYSTEM STATUS AND RECENT TASKS	Document generation — Completed	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.5	REDESIGN SYSTEM STATUS AND RECENT TASKS	Volume adjustment — Failed	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.6	REDESIGN SYSTEM STATUS AND RECENT TASKS	Task-specific icons.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.7	REDESIGN SYSTEM STATUS AND RECENT TASKS	Meaningful titles.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.8	REDESIGN SYSTEM STATUS AND RECENT TASKS	Status colours.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.9	REDESIGN SYSTEM STATUS AND RECENT TASKS	Relative timestamps.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.10	REDESIGN SYSTEM STATUS AND RECENT TASKS	Actual execution duration.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.11	REDESIGN SYSTEM STATUS AND RECENT TASKS	Retry controls.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.12	REDESIGN SYSTEM STATUS AND RECENT TASKS	Cancel controls.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.13	REDESIGN SYSTEM STATUS AND RECENT TASKS	Expandable details.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.14	REDESIGN SYSTEM STATUS AND RECENT TASKS	Connected.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.15	REDESIGN SYSTEM STATUS AND RECENT TASKS	Connecting.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.16	REDESIGN SYSTEM STATUS AND RECENT TASKS	Temporarily unavailable.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.17	REDESIGN SYSTEM STATUS AND RECENT TASKS	Waiting for free capacity.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.18	REDESIGN SYSTEM STATUS AND RECENT TASKS	Authentication required.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U25.19	REDESIGN SYSTEM STATUS AND RECENT TASKS	Connection failed.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U26.1	IMPROVE REACTOR AND DASHBOARD BEHAVIOUR	Open application.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U26.2	IMPROVE REACTOR AND DASHBOARD BEHAVIOUR	Create project.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U26.3	IMPROVE REACTOR AND DASHBOARD BEHAVIOUR	Search files.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U26.4	IMPROVE REACTOR AND DASHBOARD BEHAVIOUR	Take note.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U26.5	IMPROVE REACTOR AND DASHBOARD BEHAVIOUR	Open terminal.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U26.6	IMPROVE REACTOR AND DASHBOARD BEHAVIOUR	Capture screen.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.1	PERFORMANCE AND RESOURCE OPTIMISATION	QML rendering.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.2	PERFORMANCE AND RESOURCE OPTIMISATION	Reactor animations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.3	PERFORMANCE AND RESOURCE OPTIMISATION	Particle counts.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.4	PERFORMANCE AND RESOURCE OPTIMISATION	Glow effects.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.5	PERFORMANCE AND RESOURCE OPTIMISATION	Idle polling.	Partially implemented	main.py, core/store.py, core/results.py	tests/test_scheduler.py	Regression	Partial	Adaptive polling, due index, readback gates.	Long soak and additional postconditions pending
+U27.6	PERFORMANCE AND RESOURCE OPTIMISATION	Background threads.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.7	PERFORMANCE AND RESOURCE OPTIMISATION	Memory retention.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.8	PERFORMANCE AND RESOURCE OPTIMISATION	Database queries.	Partially implemented	main.py, core/store.py, core/results.py	tests/test_scheduler.py	Regression	Partial	Adaptive polling, due index, readback gates.	Long soak and additional postconditions pending
+U27.9	PERFORMANCE AND RESOURCE OPTIMISATION	Conversation rendering.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.10	PERFORMANCE AND RESOURCE OPTIMISATION	Browser instances.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.11	PERFORMANCE AND RESOURCE OPTIMISATION	Screenshot processing.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.12	PERFORMANCE AND RESOURCE OPTIMISATION	Provider connections.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.13	PERFORMANCE AND RESOURCE OPTIMISATION	Agent concurrency.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.14	PERFORMANCE AND RESOURCE OPTIMISATION	Reduced animation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.15	PERFORMANCE AND RESOURCE OPTIMISATION	Approximately 15 FPS target.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.16	PERFORMANCE AND RESOURCE OPTIMISATION	Minimal decorative effects.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.17	PERFORMANCE AND RESOURCE OPTIMISATION	Default mode.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.18	PERFORMANCE AND RESOURCE OPTIMISATION	Approximately 30 FPS target.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.19	PERFORMANCE AND RESOURCE OPTIMISATION	Moderate graphical effects.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.20	PERFORMANCE AND RESOURCE OPTIMISATION	Up to 60 FPS where sustainable.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.21	PERFORMANCE AND RESOURCE OPTIMISATION	Enhanced graphical effects.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.22	PERFORMANCE AND RESOURCE OPTIMISATION	Startup time.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.23	PERFORMANCE AND RESOURCE OPTIMISATION	Idle RAM.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.24	PERFORMANCE AND RESOURCE OPTIMISATION	Peak RAM.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.25	PERFORMANCE AND RESOURCE OPTIMISATION	Idle CPU.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.26	PERFORMANCE AND RESOURCE OPTIMISATION	Active CPU.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.27	PERFORMANCE AND RESOURCE OPTIMISATION	GPU utilisation where measurable.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.28	PERFORMANCE AND RESOURCE OPTIMISATION	Sustained animation performance.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.29	PERFORMANCE AND RESOURCE OPTIMISATION	Browser task resource consumption.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.30	PERFORMANCE AND RESOURCE OPTIMISATION	Coding task resource consumption.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U27.31	PERFORMANCE AND RESOURCE OPTIMISATION	Memory behaviour during extended operation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.1	COMPLETE REMAINING PRODUCTIVITY FEATURES	PDF generation and analysis.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.2	COMPLETE REMAINING PRODUCTIVITY FEATURES	Word document generation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.3	COMPLETE REMAINING PRODUCTIVITY FEATURES	Excel spreadsheets and charts.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.4	COMPLETE REMAINING PRODUCTIVITY FEATURES	PowerPoint presentations.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.5	COMPLETE REMAINING PRODUCTIVITY FEATURES	CSV and Markdown.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.6	COMPLETE REMAINING PRODUCTIVITY FEATURES	Document conversion.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.7	COMPLETE REMAINING PRODUCTIVITY FEATURES	Email integration.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.8	COMPLETE REMAINING PRODUCTIVITY FEATURES	Calendar synchronisation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.9	COMPLETE REMAINING PRODUCTIVITY FEATURES	Scheduled reminders.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.10	COMPLETE REMAINING PRODUCTIVITY FEATURES	Recurring tasks.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.11	COMPLETE REMAINING PRODUCTIVITY FEATURES	Background workflows.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.12	COMPLETE REMAINING PRODUCTIVITY FEATURES	File organisation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.13	COMPLETE REMAINING PRODUCTIVITY FEATURES	Backup and restoration.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.14	COMPLETE REMAINING PRODUCTIVITY FEATURES	Plugin management.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.15	COMPLETE REMAINING PRODUCTIVITY FEATURES	Custom skills.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.16	COMPLETE REMAINING PRODUCTIVITY FEATURES	System health monitoring.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.17	COMPLETE REMAINING PRODUCTIVITY FEATURES	Notification centre.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.18	COMPLETE REMAINING PRODUCTIVITY FEATURES	System tray.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U28.19	COMPLETE REMAINING PRODUCTIVITY FEATURES	Optional startup with Windows.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.1	SECURITY, PRIVACY AND DATA INTEGRITY	Windows Credential Manager.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.2	SECURITY, PRIVACY AND DATA INTEGRITY	Provider authentication.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.3	SECURITY, PRIVACY AND DATA INTEGRITY	Secure credential readback.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.4	SECURITY, PRIVACY AND DATA INTEGRITY	Owner authentication.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.5	SECURITY, PRIVACY AND DATA INTEGRITY	Permission scopes.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.6	SECURITY, PRIVACY AND DATA INTEGRITY	Standard user execution.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.7	SECURITY, PRIVACY AND DATA INTEGRITY	Approved workspace boundaries.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.8	SECURITY, PRIVACY AND DATA INTEGRITY	Canonical path validation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.9	SECURITY, PRIVACY AND DATA INTEGRITY	Safe archive extraction.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.10	SECURITY, PRIVACY AND DATA INTEGRITY	File backups.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.11	SECURITY, PRIVACY AND DATA INTEGRITY	Audit history.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.12	SECURITY, PRIVACY AND DATA INTEGRITY	Emergency stop.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.13	SECURITY, PRIVACY AND DATA INTEGRITY	API key disclosure.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.14	SECURITY, PRIVACY AND DATA INTEGRITY	Private data entering installer builds.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.15	SECURITY, PRIVACY AND DATA INTEGRITY	Accidental credential logging.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.16	SECURITY, PRIVACY AND DATA INTEGRITY	Unauthorised file access.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.17	SECURITY, PRIVACY AND DATA INTEGRITY	Unrestricted AI-generated shell execution.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.18	SECURITY, PRIVACY AND DATA INTEGRITY	Malicious instructions from webpages or documents.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.19	SECURITY, PRIVACY AND DATA INTEGRITY	Duplicate external actions.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U29.20	SECURITY, PRIVACY AND DATA INTEGRITY	Accidental deletion of user data.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.1	FINAL RELEASE REQUIREMENTS	Clean installation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.2	FINAL RELEASE REQUIREMENTS	Clean uninstallation.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.3	FINAL RELEASE REQUIREMENTS	Configurable installation drive.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.4	FINAL RELEASE REQUIREMENTS	Separate user profiles.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.5	FINAL RELEASE REQUIREMENTS	Individual API credentials.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.6	FINAL RELEASE REQUIREMENTS	Individual Telegram configuration.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.7	FINAL RELEASE REQUIREMENTS	No bundled private user data.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.8	FINAL RELEASE REQUIREMENTS	No bundled personal credentials.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.9	FINAL RELEASE REQUIREMENTS	No mandatory paid dependencies.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.10	FINAL RELEASE REQUIREMENTS	No local LLM requirement.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.11	FINAL RELEASE REQUIREMENTS	First-launch configuration wizard.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.12	FINAL RELEASE REQUIREMENTS	Application startup.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.13	FINAL RELEASE REQUIREMENTS	Desktop shortcuts.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.14	FINAL RELEASE REQUIREMENTS	Settings persistence.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.15	FINAL RELEASE REQUIREMENTS	Memory persistence.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.16	FINAL RELEASE REQUIREMENTS	Application recovery.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring
+U34.17	FINAL RELEASE REQUIREMENTS	Licensing and redistribution compliance.	Unassessed			Pending review	Not yet tested		Inspect integration and verify before scoring

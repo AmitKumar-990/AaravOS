@@ -1,0 +1,455 @@
+ID	Priority	Area	Criterion	Baseline	Current	Evidence or inspection target
+A001	1	AI	Complete real Groq chat using an unbilled account	Blocked	Blocked	tests/test_routing.py
+A002	1	AI	Complete real Gemini chat using an unbilled account	Blocked	Blocked	tests/test_routing.py
+A003	1	AI	Complete real OpenRouter free chat	Blocked	Live verified	scripts/verify_identity.py live openrouter/free identity, preferred name recall and typed Calculator proposal
+A004	1	AI	Route by capability	Mock-tested	Mock-tested	tests/test_routing.py
+A005	1	AI	Reject paid OpenRouter prices	Mock-tested	Mock-tested	tests/test_routing.py
+A006	1	AI	Skip quota-limited provider	Mock-tested	Mock-tested	tests/test_routing.py
+A007	1	AI	Fall back after 429	Mock-tested	Mock-tested	tests/test_routing.py
+A008	1	AI	Parse streamed reply	Mock-tested	Live verified	scripts/ui_latency.py --cloud QML sent Hello Aarav via OpenRouter twice. Streamed replies parsed. First content 2672 and 11938 ms.
+A009	1	AI	Stop on cancellation	Mock-tested	Mock-tested	tests/test_routing.py
+A010	1	AI	Normalize provider responses	Mock-tested	Mock-tested	tests/test_routing.py
+A011	1	AI	Enforce zero billing across every account type	Partially implemented	Partially implemented	tests/test_routing.py
+A012	1	AI	Discover currently available models	Partially implemented	Partially implemented	tests/test_routing.py
+A013	1	AI	Pause queue when all free routes exhausted	Partially implemented	Mock-tested	scripts/ui_recovery.py mocked 429, QML second submission held with unchanged deadline and one total call.
+A014	1	AI	Retain cooldown after restart	Partially implemented	Live verified	tests/test_plans.py
+A015	1	AI	Limit retries on transient errors in production	Partially implemented	Mock-tested	tests/test_routing.py bounded streaming and transient retry matrix via MockTransport
+A016	1	AI	Bound HTTP response size	Implemented but untested	Mock-tested	tests/test_fast_path.py distinguishes byte and time limits with HTTP fixtures.
+A017	1	AI	Apply network timeouts	Implemented but untested	Implemented but untested	tests/test_routing.py
+A018	1	AI	Only contact approved routes	Implemented but untested	Implemented but untested	tests/test_routing.py
+A019	1	Planning	Convert model reply to typed proposals	Mock-tested	Live verified	scripts/verify_identity.py live openrouter/free identity, preferred name recall and typed Calculator proposal
+A020	1	Planning	Keep proposals inert before approval	Mock-tested	Mock-tested	tests/test_engine.py
+A021	1	Planning	Request clarification for ambiguous intent	Implemented but untested	Implemented but untested	tests/test_engine.py
+A022	1	Planning	Return context-aware conversational response	Implemented but untested	Live verified	scripts/verify_identity.py live openrouter/free identity, preferred name recall and typed Calculator proposal
+A023	1	Planning	Reject malformed plan before dispatch	Implemented but untested	Live verified	tests/test_plans.py
+A024	1	Planning	Require exact single-use approval	Live verified	Live verified	tests/test_engine.py
+A025	1	Planning	Hold child until predecessor succeeds	Live verified	Live verified	tests/test_engine.py
+A026	1	Planning	Persist interrupted work	Live verified	Live verified	tests/test_engine.py
+A027	1	Planning	Decompose objectives into dependent steps	Partially implemented	Partially implemented	core/engine.py and tests/test_scheduler.py independent pairs and sequential dependencies only
+A028	1	Planning	Verify each result before advancing	Partially implemented	Partially implemented	core/results.py verifies inspect and bounded search. tests/test_fast_path.py blocks unverified plan prerequisites. IDE line and application-specific outcomes still open.
+A029	1	Planning	Report objective success only after all steps	Partially implemented	Live verified	tests/test_plans.py
+A030	1	Planning	Checkpoint entire plan atomically	Partially implemented	Live verified	tests/test_plans.py
+A031	1	Planning	Persist per-step risk and timeout budgets	Partially implemented	Live verified	tests/test_plans.py restart and changed budget rejection
+A032	1	Planning	Delegate by specialist role	Partially implemented	Live verified	core/delegation.py and tests/test_plans.py Files to Coding, wrong specialist denied
+A033	1	Planning	Run independent work concurrently	Partially implemented	Live verified	tests/test_scheduler.py simultaneous approved workspace reads plus join barrier
+A034	1	Planning	Replan after failure	Partially implemented	Mock-tested	tests/test_scheduler.py one reviewed diagnostic replan, mock cloud and real search, unsafe replay refused
+A035	1	Planning	Recover after network loss	Partially implemented	Mock-tested	tests/test_offline.py simulated disconnect, durable review schedule, changed provider, explicit reapproval and stop
+A036	1	Planning	Adjust worker concurrency to memory pressure	Not implemented	Mock-tested	tests/test_scheduler.py and tests/test_projects.py controlled pressure and readmission
+A037	1	Planning	Block descendants explicitly on failure	Not implemented	Live verified	tests/test_plans.py
+A038	1	Planning	Expose objective-level progress	Not implemented	Live verified	tests/test_plans.py
+A039	1	Planning	Bound automatic repair attempts	Not implemented	Live verified	tests/test_projects.py
+A040	1	Policy	Reject unknown tools	Live verified	Live verified	tests/test_core.py
+A041	1	Policy	Reject traversal paths	Live verified	Live verified	tests/test_core.py
+A042	1	Policy	Prevent create overwrite	Live verified	Live verified	tests/test_core.py
+A043	1	Policy	Reject expired approval	Live verified	Live verified	tests/test_core.py
+A044	1	Policy	Reject changed arguments	Live verified	Live verified	tests/test_core.py
+A045	1	Policy	Reject changed session	Live verified	Live verified	tests/test_core.py
+A046	1	Policy	Reject archive traversal	Live verified	Live verified	tests/test_core.py
+A047	1	Policy	Treat page instructions as data	Mock-tested	Mock-tested	tests/test_core.py
+A048	1	Policy	Require approval for sensitive transmission	Implemented but untested	Implemented but untested	tests/test_core.py
+A049	1	Policy	Reject unapproved model shell	Implemented but untested	Live verified	tests/test_core.py test_injection rejects shell commands in structured plans
+A050	1	Policy	Use process argument arrays	Implemented but untested	Live verified	core/coding.py and tests/test_developer.py real Node, Python and uv process invocations with argument arrays
+A051	1	Policy	Serialize GUI work	Implemented but untested	Implemented but untested	tests/test_core.py
+A052	1	Policy	Keep audit free of task payloads	Implemented but untested	Implemented but untested	tests/test_core.py
+A053	1	Policy	Prevent UAC bypass	Implemented but untested	Implemented but untested	tests/test_core.py
+A054	1	Policy	Deny paid purchases	Implemented but untested	Implemented but untested	tests/test_core.py
+A055	1	Policy	Resist junction substitution	Partially implemented	Partially implemented	tests/test_core.py
+A056	1	Policy	Redact credentials in prompts	Partially implemented	Partially implemented	tests/test_core.py
+A057	1	Policy	Redact credentials in logs	Partially implemented	Partially implemented	tests/test_core.py
+A058	1	Policy	Redact screenshots	Partially implemented	Partially implemented	tests/test_core.py
+A059	1	Policy	Revalidate environment after pause	Partially implemented	Partially implemented	tests/test_core.py
+A060	1	Policy	Declare typed result schemas	Partially implemented	Live verified	core/results.py typed Evidence and tests/test_consent.py persisted receipt and rejected mismatches
+A061	1	Policy	Declare rollback capability per tool	Partially implemented	Live verified	tests/test_developer.py capability registry declares rollback availability for every tool
+A062	1	Policy	Validate nested model field types	Partially implemented	Live verified	tests/test_plans.py
+A063	2	Projects	Create nested source file	Live verified	Live verified	tests/test_coding.py
+A064	2	Projects	Read existing source	Live verified	Live verified	tests/test_coding.py
+A065	2	Projects	Replace with verified backup	Live verified	Live verified	tests/test_coding.py
+A066	2	Projects	Exercise Python test failure and successful rerun	Live verified	Live verified	tests/test_coding.py
+A067	2	Projects	Cancel a long Python process	Live verified	Live verified	tests/test_coding.py
+A068	2	Projects	Generate multi-file project as a validated unit	Not implemented	Live verified	tests/test_projects.py
+A069	2	Projects	Map an existing codebase	Not implemented	Live verified	tests/test_projects.py
+A070	2	Projects	Install approved dependencies in isolation	Not implemented	Live verified	tests/test_developer.py verified offline cached wheel pins in project-local package tree
+A071	2	Projects	Run framework build	Not implemented	Not implemented	tests/test_coding.py
+A072	2	Projects	Start and stop owned development server	Not implemented	Not implemented	tests/test_coding.py
+A073	2	Projects	Generate API project	Not implemented	Partially implemented	core/projects.py
+A074	2	Projects	Generate database schema project	Not implemented	Partially implemented	core/projects.py
+A075	2	Projects	Generate full-stack project	Not implemented	Partially implemented	core/projects.py
+A076	2	Projects	Generate desktop project	Not implemented	Partially implemented	core/projects.py
+A077	2	Projects	Generate mobile project	Not implemented	Partially implemented	core/projects.py
+A078	2	Projects	Refactor with tests	Not implemented	Not implemented	tests/test_coding.py
+A079	2	Projects	Measure code optimization	Not implemented	Not implemented	tests/test_coding.py
+A080	2	Projects	Generate project documentation	Not implemented	Not implemented	tests/test_coding.py
+A081	2	Projects	Identify common vulnerabilities	Not implemented	Not implemented	tests/test_coding.py
+A082	2	Projects	Repair failed code from diagnostics	Not implemented	Mock-tested	tests/test_projects.py real stale input rejection, mocked repair response and real rerun
+A083	2	Projects	Restore a selected backup	Not implemented	Live verified	tests/test_projects.py
+A084	2	Projects	Open specific VS Code source line	Not implemented	Mock-tested	tests/test_desktop.py
+A085	2	Projects	Open specific Antigravity source file	Not implemented	Partially implemented	tests/test_desktop.py
+A086	2	Projects	Use IDE terminal	Not implemented	Not implemented	tests/test_coding.py
+A087	2	Projects	Inspect IDE diagnostics	Not implemented	Not implemented	tests/test_coding.py
+A088	2	Projects	Create Git branch	Not implemented	Not implemented	tests/test_coding.py
+A089	2	Projects	Create Git commit	Not implemented	Not implemented	tests/test_coding.py
+A090	2	Projects	Push with scoped approval	Not implemented	Not implemented	tests/test_coding.py
+A091	2	Projects	Operate GitHub through authorized API	Not implemented	Not implemented	tests/test_coding.py
+A092	2	Projects	Launch VS Code workspace	Implemented but untested	Implemented but untested	scripts/ui_latency.py --editor verified visible VS Code window after child environment isolation. Specific workspace contents still need independent confirmation.
+A093	2	Projects	Launch Antigravity workspace	Implemented but untested	Implemented but untested	tests/test_coding.py
+A094	2	Projects	Run JavaScript syntax checker	Live verified	Live verified	tests/test_coding.py
+A095	2	Projects	Initialize Git repository	Live verified	Live verified	tests/test_coding.py
+A096	2	Projects	Read Git status	Live verified	Live verified	tests/test_coding.py
+A097	2	Projects	Run JavaScript tests	Implemented but untested	Live verified	tests/test_developer.py Node test runner and JSON project parsing
+A098	2	Projects	Parse JSON project file	Implemented but untested	Live verified	tests/test_developer.py Node test runner and JSON project parsing
+A099	2	Projects	Generate web project	Partially implemented	Partially implemented	scripts/check_calculator.py verified publication and five Edge calculations from examples/calculator. Autonomous generation pending.
+A100	2	Projects	Show command and terminal output	Partially implemented	Partially implemented	core/coding.py command and captured output in Activity. Qt presentation needs verification
+A101	2	Projects	Verify toolchain availability before execution	Partially implemented	Live verified	tests/test_developer.py local Python, JS, uv and missing Node preflight in core/coding.py
+A102	2	Languages	Generate Python source	Partially implemented	Partially implemented	core/coding.py
+A103	2	Languages	Generate JavaScript source	Partially implemented	Partially implemented	core/coding.py
+A104	2	Languages	Generate TypeScript source	Partially implemented	Partially implemented	core/coding.py
+A105	2	Languages	Generate Java source	Partially implemented	Partially implemented	core/coding.py
+A106	2	Languages	Generate C source	Partially implemented	Partially implemented	core/coding.py
+A107	2	Languages	Generate C++ source	Partially implemented	Partially implemented	core/coding.py
+A108	2	Languages	Generate C# source	Partially implemented	Partially implemented	core/coding.py
+A109	2	Languages	Generate HTML source	Partially implemented	Partially implemented	core/coding.py
+A110	2	Languages	Generate CSS source	Partially implemented	Partially implemented	core/coding.py
+A111	2	Languages	Generate PHP source	Partially implemented	Partially implemented	core/coding.py
+A112	2	Languages	Generate Go source	Partially implemented	Partially implemented	core/coding.py
+A113	2	Languages	Generate Rust source	Partially implemented	Partially implemented	core/coding.py
+A114	2	Languages	Generate Kotlin source	Partially implemented	Partially implemented	core/coding.py
+A115	2	Languages	Generate Swift source	Partially implemented	Partially implemented	core/coding.py
+A116	2	Languages	Generate SQL source	Partially implemented	Partially implemented	core/coding.py
+A117	2	Languages	Generate Dart source	Partially implemented	Partially implemented	core/coding.py
+A118	2	Languages	Generate Ruby source	Partially implemented	Partially implemented	core/coding.py
+A119	2	Languages	Generate PowerShell source	Not implemented	Partially implemented	core/coding.py and tests/test_developer.py .ps1 publication and outline only, cloud generation unverified
+A120	3	Desktop	Enumerate windows	Implemented but untested	Live verified	tests/test_controls.py isolated WPF process, typed UIA field and Next button, stale title refused
+A121	3	Desktop	Focus matching window	Implemented but untested	Live verified	docs/OfflineFlow.json scripts/local_ui.py QML Calculator with Win32 placement and foreground readback
+A122	3	Desktop	Minimize authorized window	Implemented but untested	Live verified	docs/OfflineFlow.json scripts/local_ui.py QML Calculator with Win32 placement and foreground readback
+A123	3	Desktop	Maximize authorized window	Implemented but untested	Live verified	docs/OfflineFlow.json scripts/local_ui.py QML Calculator with Win32 placement and foreground readback
+A124	3	Desktop	Restore authorized window	Implemented but untested	Live verified	docs/OfflineFlow.json scripts/local_ui.py QML Calculator with Win32 placement and foreground readback
+A125	3	Desktop	Position pointer with readback	Implemented but untested	Implemented but untested	core/control.py
+A126	3	Desktop	Replace clipboard with readback	Implemented but untested	Implemented but untested	core/control.py
+A127	3	Desktop	Enumerate native child controls	Implemented but untested	Implemented but untested	core/control.py
+A128	3	Desktop	Launch approved application	Mock-tested	Live verified	tests/test_consent.py real Calculator window detected after explicit and persisted grants
+A129	3	Desktop	Discover installed apps	Partially implemented	Partially implemented	core/control.py
+A130	3	Desktop	Verify launched window	Partially implemented	Live verified	tests/test_consent.py real Calculator window detected after explicit and persisted grants
+A131	3	Desktop	Navigate applications visibly	Partially implemented	Partially implemented	core/control.py animated pointer with user intervention checks, live movement pending
+A132	3	Desktop	Prevent concurrent GUI commands	Partially implemented	Partially implemented	core/control.py
+A133	3	Desktop	Detect UI target changes	Partially implemented	Live verified	tests/test_controls.py isolated WPF process, typed UIA field and Next button, stale title refused
+A134	3	Desktop	Resize approved window	Not implemented	Live verified	tests/test_controls.py
+A135	3	Desktop	Close approved app	Not implemented	Not implemented	core/control.py
+A136	3	Desktop	Adjust volume	Not implemented	Live verified	scripts/live_workflows.py --approved-test --volume verified 50% and restored original endpoint scalar
+A137	3	Desktop	Adjust supported brightness	Not implemented	Not implemented	core/control.py
+A138	3	Desktop	Type into approved field	Not implemented	Live verified	tests/test_controls.py isolated WPF process, typed UIA field and Next button, stale title refused
+A139	3	Desktop	Click verified control	Not implemented	Live verified	tests/test_controls.py isolated WPF process, typed UIA field and Next button, stale title refused
+A140	3	Desktop	Inspect running processes	Not implemented	Not implemented	core/control.py
+A141	3	Desktop	Terminate approved process	Not implemented	Not implemented	core/control.py
+A142	3	Desktop	Open system settings	Not implemented	Not implemented	core/control.py
+A143	3	Desktop	Lock after approval	Not implemented	Not implemented	core/control.py
+A144	3	Desktop	Restart after approval	Not implemented	Not implemented	core/control.py
+A145	3	Desktop	Shut down after approval	Not implemented	Not implemented	core/control.py
+A146	3	Desktop	Navigate accessibility tree	Not implemented	Live verified	tests/test_controls.py isolated WPF process, typed UIA field and Next button, stale title refused
+A147	3	Desktop	Detect unexpected popups	Not implemented	Not implemented	core/control.py
+A148	3	Desktop	Recover from changed GUI	Not implemented	Not implemented	core/control.py
+A149	3	Vision	Recognize rendered UI text with Windows OCR	Live verified	Live verified	tests/test_vision.py
+A150	3	Vision	Capture primary screen on demand	Implemented but untested	Implemented but untested	tests/test_vision.py
+A151	3	Vision	Clear image from preview	Implemented but untested	Implemented but untested	tests/test_vision.py
+A152	3	Vision	Show capture indicator	Implemented but untested	Implemented but untested	tests/test_vision.py
+A153	3	Vision	Analyze screenshot with Gemini	Blocked	Blocked	tests/test_vision.py
+A154	3	Vision	Recognize interface errors	Partially implemented	Partially implemented	tests/test_vision.py
+A155	3	Vision	Verify visual postcondition	Partially implemented	Partially implemented	tests/test_vision.py
+A156	3	Vision	Analyze uploaded diagram	Not implemented	Not implemented	tests/test_vision.py
+A157	3	Activity	Pause pending operation	Live verified	Live verified	tests/test_engine.py
+A158	3	Activity	Resume for renewed approval	Live verified	Live verified	tests/test_engine.py
+A159	3	Activity	Cancel queued work	Live verified	Live verified	tests/test_engine.py
+A160	3	Activity	Show lifecycle timeline	Implemented but untested	Implemented but untested	tests/test_engine.py
+A161	3	Activity	Show current action	Implemented but untested	Implemented but untested	tests/test_engine.py
+A162	3	Activity	Show approval state	Implemented but untested	Implemented but untested	tests/test_engine.py
+A163	3	Activity	Display background API activity	Implemented but untested	Implemented but untested	tests/test_engine.py
+A164	3	Activity	Display file operations	Implemented but untested	Implemented but untested	tests/test_engine.py
+A165	3	Activity	Display terminal output	Implemented but untested	Implemented but untested	tests/test_engine.py
+A166	3	Activity	Allow approved background work	Implemented but untested	Implemented but untested	tests/test_engine.py
+A167	3	Activity	Emergency stop all owned operations	Partially implemented	Partially implemented	tests/test_engine.py
+A168	3	Activity	Show actual agent and step count	Partially implemented	Implemented but untested	app/Main.qml and core/plans.py
+A169	3	Activity	Persist sanitized execution evidence	Partially implemented	Partially implemented	tests/test_engine.py
+A170	3	Activity	Cancel mid-operation	Partially implemented	Partially implemented	tests/test_engine.py
+A171	3	Activity	Suspend running computation safely	Not implemented	Not implemented	tests/test_engine.py
+A172	4	Voice	Compute real PCM levels	Live verified	Live verified	tests/test_voice_memory.py
+A173	4	Voice	Encode bounded WAV samples	Live verified	Live verified	tests/test_voice_memory.py
+A174	4	Voice	Submit transcription request	Mock-tested	Mock-tested	tests/test_voice_memory.py transcription size and cancellation checks using mock transport
+A175	4	Voice	Cancel wake listening before startup	Mock-tested	Mock-tested	tests/test_voice_memory.py
+A176	4	Voice	Opt in before listening	Implemented but untested	Implemented but untested	tests/test_voice_memory.py
+A177	4	Voice	Mute recording	Implemented but untested	Implemented but untested	tests/test_voice_memory.py
+A178	4	Voice	Interrupt speech	Implemented but untested	Implemented but untested	tests/test_voice_memory.py
+A179	4	Voice	Adjust voice speed	Implemented but untested	Implemented but untested	tests/test_voice_memory.py
+A180	4	Voice	Show live waveform	Implemented but untested	Implemented but untested	tests/test_voice_memory.py
+A181	4	Voice	Retain confirmed transcripts	Implemented but untested	Implemented but untested	tests/test_voice_memory.py
+A182	4	Voice	Display microphone errors	Implemented but untested	Implemented but untested	tests/test_voice_memory.py
+A183	4	Voice	Detect Hey Aarav by microphone	Blocked	Blocked	tests/test_voice_memory.py
+A184	4	Voice	Detect Hey Jarvis by microphone	Blocked	Blocked	tests/test_voice_memory.py
+A185	4	Voice	Record push-to-talk audio	Blocked	Blocked	tests/test_voice_memory.py
+A186	4	Voice	Transcribe English	Blocked	Mock-tested	scripts/ui_recovery.py real Windows English recognition of synthetic speech with mocked microphone. Physical input pending.
+A187	4	Voice	Transcribe Hindi	Blocked	Blocked	tests/test_voice_memory.py
+A188	4	Voice	Transcribe Hinglish	Blocked	Blocked	tests/test_voice_memory.py
+A189	4	Voice	Play a natural spoken reply	Blocked	Blocked	tests/test_voice_memory.py
+A190	4	Voice	Return Telegram audio reply	Not implemented	Mock-tested	tests/test_bot.py Windows SAPI in-memory WAV with mocked Telegram upload; tests/test_ui.py destination mismatch denial
+A191	4	Telegram	Reject unknown user ID	Live verified	Live verified	tests/test_bot.py
+A192	4	Telegram	Reject mismatched private chat	Live verified	Live verified	tests/test_bot.py
+A193	4	Telegram	Reject groups	Live verified	Live verified	tests/test_bot.py
+A194	4	Telegram	Reject replay	Live verified	Live verified	tests/test_bot.py
+A195	4	Telegram	Reject stale messages	Live verified	Live verified	tests/test_bot.py
+A196	4	Telegram	Queue owner text	Mock-tested	Mock-tested	tests/test_bot.py
+A197	4	Telegram	Validate voice file	Mock-tested	Mock-tested	tests/test_bot.py
+A198	4	Telegram	Transcribe Telegram voice	Mock-tested	Mock-tested	tests/test_bot.py
+A199	4	Telegram	Share owner session	Mock-tested	Mock-tested	tests/test_bot.py
+A200	4	Telegram	Require scoped remote chat approval	Mock-tested	Mock-tested	tests/test_bot.py
+A201	4	Telegram	Notify completion	Mock-tested	Mock-tested	tests/test_bot.py
+A202	4	Telegram	Send selected document	Mock-tested	Mock-tested	tests/test_bot.py
+A203	4	Telegram	Enforce rate limit	Implemented but untested	Implemented but untested	tests/test_bot.py
+A204	4	Telegram	Poll without exposing a port	Implemented but untested	Implemented but untested	tests/test_bot.py
+A205	4	Telegram	Report status	Implemented but untested	Implemented but untested	tests/test_bot.py
+A206	4	Telegram	Pause owner task	Implemented but untested	Implemented but untested	tests/test_bot.py
+A207	4	Telegram	Resume owner task	Implemented but untested	Implemented but untested	tests/test_bot.py
+A208	4	Telegram	Cancel owner task	Implemented but untested	Implemented but untested	tests/test_bot.py
+A209	4	Telegram	Send reviewed screenshot	Implemented but untested	Implemented but untested	tests/test_bot.py
+A210	4	Telegram	Stop polling on disconnect	Implemented but untested	Implemented but untested	tests/test_bot.py
+A211	4	Telegram	Restrict remote shell	Implemented but untested	Implemented but untested	tests/test_bot.py
+A212	4	Telegram	Securely pair owner	Partially implemented	Partially implemented	tests/test_bot.py
+A213	4	Telegram	Report dependent progress	Partially implemented	Mock-tested	tests/test_bot.py offline private bot progress and metadata-only errors
+A214	4	Telegram	Report remote errors	Partially implemented	Mock-tested	tests/test_bot.py offline private bot progress and metadata-only errors
+A215	4	Telegram	Execute remote coding workflow	Partially implemented	Partially implemented	tests/test_bot.py
+A216	4	Telegram	Execute remote desktop workflow	Partially implemented	Partially implemented	tests/test_bot.py
+A217	4	Telegram	Complete live private bot round trip	Blocked	Blocked	tests/test_bot.py
+A218	5	Files	Find file by name	Live verified	Live verified	tests/test_core.py
+A219	5	Files	Create text file	Live verified	Live verified	tests/test_core.py
+A220	5	Files	Preview CSV	Live verified	Live verified	tests/test_core.py
+A221	5	Files	Rename file	Not implemented	Live verified	tests/test_workspace.py
+A222	5	Files	Copy file	Not implemented	Live verified	tests/test_workspace.py
+A223	5	Files	Move file	Not implemented	Live verified	tests/test_workspace.py
+A224	5	Files	Delete with exact approval	Not implemented	Not implemented	tests/test_core.py
+A225	5	Files	Organize Downloads	Not implemented	Not implemented	tests/test_core.py
+A226	5	Files	Organize Documents	Not implemented	Not implemented	tests/test_core.py
+A227	5	Files	Find duplicate content	Not implemented	Live verified	tests/test_workspace.py
+A228	5	Files	Create archive	Not implemented	Live verified	tests/test_workspace.py
+A229	5	Files	Extract archive safely	Not implemented	Live verified	tests/test_workspace.py
+A230	5	Files	Summarize file	Not implemented	Live verified	tests/test_formats.py
+A231	5	Files	Search authorized drive	Not implemented	Not implemented	tests/test_core.py
+A232	5	Files	Search nested workspace	Partially implemented	Live verified	tests/test_workspace.py
+A233	5	Browser	Query Wikipedia	Live verified	Live verified	tests/test_formats.py
+A234	5	Browser	Open public Edge page	Live verified	Live verified	tests/test_formats.py
+A235	5	Browser	Extract visible page text	Live verified	Live verified	tests/test_formats.py
+A236	5	Browser	Save source-linked report	Live verified	Live verified	tests/test_formats.py
+A237	5	Browser	Manage multiple ephemeral tabs	Implemented but untested	Implemented but untested	tests/test_formats.py
+A238	5	Browser	Reject unsupported URLs	Implemented but untested	Live verified	tests/test_formats.py URL validation and access challenge recognition
+A239	5	Browser	Stop at access challenge	Implemented but untested	Mock-tested	tests/test_formats.py simulated access challenge text, no live CAPTCHA interaction
+A240	5	Browser	Navigate unrestricted public documentation safely	Partially implemented	Partially implemented	tests/test_formats.py
+A241	5	Browser	Return structured page data	Partially implemented	Live verified	tests/test_formats.py
+A242	5	Browser	Fill approved form	Not implemented	Not implemented	tests/test_formats.py
+A243	5	Browser	Download approved file	Not implemented	Not implemented	tests/test_formats.py
+A244	5	Browser	Use authenticated session	Not implemented	Not implemented	tests/test_formats.py
+A245	5	Browser	Compare multiple sources	Not implemented	Live verified	tests/test_context_sources.py deterministic literal heading comparison with source references
+A246	5	Browser	Generate source-linked summary	Not implemented	Live verified	tests/test_formats.py live Edge extraction with source-linked excerpts in core/browser.py
+A247	5	Memory	Persist conversation after restart	Live verified	Live verified	tests/test_voice_memory.py
+A248	5	Memory	Isolate sessions	Live verified	Live verified	tests/test_voice_memory.py
+A249	5	Memory	Retrieve FTS matches	Live verified	Live verified	tests/test_voice_memory.py
+A250	5	Memory	Export JSON	Live verified	Live verified	tests/test_voice_memory.py
+A251	5	Memory	Delete session	Live verified	Live verified	tests/test_voice_memory.py
+A252	5	Memory	Edit individual message	Live verified	Live verified	tests/test_voice_memory.py
+A253	5	Memory	Delete individual message	Live verified	Live verified	tests/test_voice_memory.py
+A254	5	Memory	Retrieve pinned project notes	Live verified	Live verified	tests/test_voice_memory.py
+A255	5	Memory	Retain preferences	Implemented but untested	Live verified	tests/test_context_sources.py real SQLite restart, retained transcript, digest, prompt and pending queue
+A256	5	Memory	Remember project decisions	Implemented but untested	Live verified	tests/test_context_sources.py real SQLite restart, retained transcript, digest, prompt and pending queue
+A257	5	Memory	Produce referenced digest	Implemented but untested	Live verified	tests/test_context_sources.py real SQLite restart, retained transcript, digest, prompt and pending queue
+A258	5	Memory	Persist task history	Implemented but untested	Live verified	tests/test_context_sources.py real SQLite restart, retained transcript, digest, prompt and pending queue
+A259	5	Memory	Retrieve incomplete tasks	Implemented but untested	Live verified	tests/test_context_sources.py real SQLite restart, retained transcript, digest, prompt and pending queue
+A260	5	Memory	Limit context size	Implemented but untested	Live verified	tests/test_context_sources.py real SQLite restart, retained transcript, digest, prompt and pending queue
+A261	5	Memory	Keep full retained transcripts	Implemented but untested	Live verified	tests/test_context_sources.py real SQLite restart, retained transcript, digest, prompt and pending queue
+A262	5	Memory	Shared owner context across three channels	Partially implemented	Partially implemented	tests/test_voice_memory.py
+A263	5	Memory	Retain searchable tool logs	Partially implemented	Partially implemented	tests/test_voice_memory.py
+A264	5	Memory	Summarize long conversation with provenance	Partially implemented	Live verified	tests/test_context_sources.py real SQLite restart, retained transcript, digest, prompt and pending queue
+A265	5	Documents	Generate PDF	Live verified	Live verified	tests/test_formats.py
+A266	5	Documents	Read PDF text	Live verified	Live verified	tests/test_formats.py
+A267	5	Documents	Generate DOCX	Live verified	Live verified	tests/test_formats.py
+A268	5	Documents	Read DOCX	Live verified	Live verified	tests/test_formats.py
+A269	5	Documents	Generate XLSX	Live verified	Live verified	tests/test_formats.py
+A270	5	Documents	Read XLSX	Live verified	Live verified	tests/test_formats.py
+A271	5	Documents	Generate PPTX	Live verified	Live verified	tests/test_formats.py
+A272	5	Documents	Read PPTX	Live verified	Live verified	tests/test_formats.py
+A273	5	Documents	Generate CSV	Live verified	Live verified	tests/test_formats.py
+A274	5	Documents	Generate Markdown	Live verified	Live verified	tests/test_formats.py
+A275	5	Documents	Read Markdown	Live verified	Live verified	tests/test_formats.py
+A276	5	Documents	Read plain text	Live verified	Live verified	tests/test_formats.py
+A277	5	Documents	Generate tabular report	Implemented but untested	Live verified	tests/test_formats.py
+A278	5	Documents	Summarize PDF	Not implemented	Live verified	tests/test_formats.py
+A279	5	Documents	Summarize DOCX	Not implemented	Live verified	tests/test_formats.py
+A280	5	Documents	Summarize XLSX	Not implemented	Live verified	tests/test_formats.py
+A281	5	Documents	Summarize PPTX	Not implemented	Live verified	tests/test_formats.py
+A282	5	Documents	Summarize CSV	Not implemented	Live verified	tests/test_formats.py
+A283	5	Documents	Summarize Markdown	Not implemented	Live verified	tests/test_formats.py
+A284	5	Documents	Summarize text	Not implemented	Live verified	tests/test_formats.py
+A285	5	Documents	Create chart	Not implemented	Live verified	tests/test_formats.py
+A286	5	Documents	Convert document format	Not implemented	Live verified	tests/test_formats.py
+A287	5	Productivity	Produce email draft	Live verified	Live verified	tests/test_productivity.py
+A288	5	Productivity	Produce calendar event file	Live verified	Live verified	tests/test_productivity.py
+A289	5	Productivity	Deliver persistent recurring reminder	Live verified	Live verified	tests/test_productivity.py
+A290	5	Productivity	Authorize SMTP send	Mock-tested	Mock-tested	tests/test_productivity.py
+A291	5	Productivity	Search mailbox	Implemented but untested	Implemented but untested	tests/test_productivity.py
+A292	5	Productivity	Read matching mail	Implemented but untested	Implemented but untested	tests/test_productivity.py
+A293	5	Productivity	Deliver one-time reminder	Implemented but untested	Implemented but untested	tests/test_productivity.py
+A294	5	Productivity	Verify live private email transaction	Blocked	Blocked	tests/test_productivity.py
+A295	5	Productivity	Summarize mail	Not implemented	Not implemented	tests/test_productivity.py
+A296	5	Productivity	Include email attachment	Not implemented	Not implemented	tests/test_productivity.py
+A297	5	Productivity	Synchronize calendar	Not implemented	Not implemented	tests/test_productivity.py
+A298	5	Productivity	Track to-do items	Not implemented	Not implemented	tests/test_productivity.py
+A299	5	Productivity	Generate daily summary	Not implemented	Not implemented	tests/test_productivity.py
+A300	5	Productivity	Track project milestones	Not implemented	Not implemented	tests/test_productivity.py
+A301	5	Productivity	Schedule repeatable tool workflow	Not implemented	Not implemented	tests/test_productivity.py
+A302	5	Productivity	Monitor selected folders	Not implemented	Not implemented	tests/test_productivity.py
+A303	5	Productivity	Suggest proactive action	Not implemented	Not implemented	tests/test_productivity.py
+A304	5	Plugins	Reject invalid tool permission	Live verified	Live verified	core/registry.py
+A305	5	Plugins	Register typed tool	Implemented but untested	Live verified	tests/test_research.py test_permission registers a Tool and rejects a shell scope
+A306	5	Plugins	Disable tool	Implemented but untested	Live verified	tests/test_scheduler.py specialist disable, tool override and persistence through restart
+A307	5	Plugins	Enable tool	Implemented but untested	Live verified	tests/test_scheduler.py specialist disable, tool override and persistence through restart
+A308	5	Plugins	Register specialized agents	Partially implemented	Live verified	core/delegation.py registered role workers exercised by tests/test_plans.py and tests/test_scheduler.py
+A309	5	Plugins	Enable or disable providers	Partially implemented	Mock-tested	tests/test_scheduler.py configured route excludes disabled provider before synthetic vault lookup
+A310	5	Plugins	Validate agent permissions	Partially implemented	Live verified	tests/test_scheduler.py specialist disable, tool override and persistence through restart
+A311	5	Plugins	Separate coding and debugging roles	Partially implemented	Partially implemented	core/registry.py
+A312	5	Plugins	Coordinate security and memory agents	Partially implemented	Partially implemented	core/registry.py
+A313	5	Plugins	Coordinate scheduling and system agents	Partially implemented	Partially implemented	core/registry.py
+A314	5	Plugins	Coordinate voice and communications agents	Partially implemented	Partially implemented	core/registry.py
+A315	5	Plugins	Coordinate browser and research agents	Partially implemented	Partially implemented	core/registry.py
+A316	5	Plugins	Coordinate file and document agents	Partially implemented	Partially implemented	core/registry.py
+A317	5	Plugins	Coordinate vision and desktop agents	Partially implemented	Partially implemented	core/registry.py
+A318	5	Plugins	Register workflows	Not implemented	Not implemented	core/registry.py
+A319	5	Plugins	Disable workflows	Not implemented	Not implemented	core/registry.py
+A320	5	Plugins	Disable individual agents	Not implemented	Live verified	tests/test_scheduler.py specialist disable, tool override and persistence through restart
+A321	5	Plugins	Offer mobile extension interface	Not implemented	Not implemented	core/registry.py
+A322	5	Plugins	Offer smart-home extension interface	Not implemented	Not implemented	core/registry.py
+A323	6	UI	Render original PySide6 QML	Live verified	Live verified	tests/test_ui.py
+A324	6	UI	Render amber-black HUD	Live verified	Live verified	tests/test_ui.py
+A325	6	UI	Show AARAVOS title and subtitle	Live verified	Live verified	tests/test_ui.py
+A326	6	UI	Render custom title bar	Live verified	Live verified	tests/test_ui.py
+A327	6	UI	Render sidebar	Live verified	Live verified	tests/test_ui.py
+A328	6	UI	Render dashboard	Live verified	Live verified	tests/test_ui.py
+A329	6	UI	Render chat	Live verified	Live verified	tests/test_ui.py
+A330	6	UI	Render automation	Live verified	Live verified	tests/test_ui.py
+A331	6	UI	Render coding	Live verified	Live verified	tests/test_ui.py
+A332	6	UI	Render files	Live verified	Live verified	tests/test_ui.py
+A333	6	UI	Render browser research	Live verified	Live verified	tests/test_ui.py
+A334	6	UI	Render launcher	Live verified	Live verified	tests/test_ui.py
+A335	6	UI	Render Telegram	Live verified	Live verified	tests/test_ui.py
+A336	6	UI	Render memory	Live verified	Live verified	tests/test_ui.py
+A337	6	UI	Render settings	Live verified	Live verified	tests/test_ui.py
+A338	6	UI	Render activity	Live verified	Live verified	tests/test_ui.py
+A339	6	UI	Render productivity	Live verified	Live verified	tests/test_ui.py
+A340	6	UI	Render vision	Live verified	Live verified	tests/test_ui.py
+A341	6	UI	Render segmented concentric rings	Live verified	Live verified	tests/test_ui.py
+A342	6	UI	Render triangular center	Live verified	Live verified	tests/test_ui.py
+A343	6	UI	Show local time and date	Live verified	Live verified	tests/test_ui.py
+A344	6	UI	Render bottom composer	Live verified	Live verified	tests/test_ui.py
+A345	6	UI	Render idle amber	Live verified	Live verified	tests/test_ui.py
+A346	6	UI	Show recent tasks panel	Live verified	Live verified	tests/test_ui.py
+A347	6	UI	Native title fallback	Implemented but untested	Implemented but untested	tests/test_ui.py
+A348	6	UI	Minimize title action	Implemented but untested	Implemented but untested	tests/test_ui.py
+A349	6	UI	Maximize title action	Implemented but untested	Implemented but untested	tests/test_ui.py
+A350	6	UI	Close title action	Implemented but untested	Implemented but untested	tests/test_ui.py
+A351	6	UI	Collapse sidebar	Implemented but untested	Implemented but untested	tests/test_ui.py
+A352	6	UI	Show readable message bubbles	Implemented but untested	Implemented but untested	tests/test_ui.py
+A353	6	UI	Switch sessions	Implemented but untested	Implemented but untested	tests/test_ui.py
+A354	6	UI	Copy selected text	Implemented but untested	Implemented but untested	tests/test_ui.py
+A355	6	UI	Display provider status	Implemented but untested	Live verified	docs/screens/cinematic/Settings.png
+A356	6	UI	Show listening cyan	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A357	6	UI	Show thinking violet	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A358	6	UI	Show executing gold	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A359	6	UI	Show speaking green	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A360	6	UI	Show error red	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A361	6	UI	Show paused state	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A362	6	UI	Pulse center	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A363	6	UI	Rotate rings	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A364	6	UI	Set animation speed	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A365	6	UI	Disable motion	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A366	6	UI	Suspend hidden animation	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A367	6	UI	Suspend minimized animation	Implemented but untested	Implemented but untested	tests/test_ui.py
+A368	6	UI	Use installed Orbitron and Inter	Implemented but untested	Implemented but untested	tests/test_ui.py
+A369	6	UI	Mask credentials	Implemented but untested	Live verified	tests/test_ui.py real Qt state bindings, pulse, rotation, slider, hidden page and password masking
+A370	6	UI	Show real validation errors	Implemented but untested	Implemented but untested	tests/test_ui.py
+A371	6	UI	Expose Telegram settings	Implemented but untested	Live verified	docs/screens/cinematic/Telegram.png
+A372	6	UI	Expose microphone controls	Implemented but untested	Live verified	docs/screens/cinematic/Settings.png
+A373	6	UI	Expose tool permissions	Implemented but untested	Live verified	docs/screens/cinematic/Settings.png
+A374	6	UI	Send from composer	Implemented but untested	Implemented but untested	tests/test_ui.py
+A375	6	UI	Use microphone from composer	Implemented but untested	Implemented but untested	tests/test_ui.py
+A376	6	UI	Match angular reference borders	Partially implemented	Live verified	docs/screens/Dashboard.png
+A377	6	UI	Match golden glow	Partially implemented	Live verified	docs/screens/Dashboard.png
+A378	6	UI	Resize layout	Partially implemented	Partially implemented	tests/test_ui.py
+A379	6	UI	Support DPI changes	Partially implemented	Partially implemented	tests/test_ui.py
+A380	6	UI	Keyboard navigation	Partially implemented	Partially implemented	tests/test_ui.py
+A381	6	UI	Display model identity	Partially implemented	Implemented but untested	main.py and app/Main.qml
+A382	6	UI	Show live logs	Partially implemented	Partially implemented	tests/test_ui.py
+A383	6	UI	Display all six quick actions	Partially implemented	Live verified	docs/screens/cinematic/Dashboard.png and app/Main.qml
+A384	6	UI	Keep UI responsive under load	Partially implemented	Partially implemented	tests/test_ui.py
+A385	6	UI	Configure storage in app	Partially implemented	Partially implemented	tests/test_ui.py
+A386	6	UI	Render navigation icons	Not implemented	Live verified	docs/screens/Dashboard.png
+A387	6	UI	Dedicated voice route	Not implemented	Live verified	app/Main.qml dedicated Voice Assistant route captured by scripts/screens.py in docs/screens/upgrade/Voice-Assistant.png. Audio chain pending.
+A388	6	UI	Attach file from composer	Not implemented	Not implemented	tests/test_ui.py
+A389	6	UI	Highlight code blocks	Not implemented	Not implemented	tests/test_ui.py
+A390	6	UI	Show system notifications	Not implemented	Not implemented	tests/test_ui.py
+A391	6	UI	Operate from tray	Not implemented	Not implemented	tests/test_ui.py
+A392	6	UI	Enable optional startup	Not implemented	Not implemented	tests/test_ui.py
+A393	6	UI	Select light theme	Not implemented	Not implemented	tests/test_ui.py
+A394	6	Performance	Sample CPU	Live verified	Live verified	scripts/benchmark.py
+A395	6	Performance	Sample RAM	Live verified	Live verified	scripts/benchmark.py
+A396	6	Performance	Sample C drive	Live verified	Live verified	scripts/benchmark.py
+A397	6	Performance	Sample D drive	Live verified	Live verified	scripts/benchmark.py
+A398	6	Performance	Measure idle CPU	Live verified	Live verified	scripts/benchmark.py
+A399	6	Performance	Measure idle RAM	Live verified	Live verified	scripts/benchmark.py
+A400	6	Performance	Measure package peak RAM	Live verified	Live verified	scripts/benchmark.py
+A401	6	Performance	Measure drive deltas	Live verified	Live verified	scripts/benchmark.py
+A402	6	Performance	Keep performance mode under 30 FPS	Live verified	Live verified	scripts/benchmark.py
+A403	6	Performance	Display unavailable metrics as N/A	Implemented but untested	Live verified	docs/screens/Dashboard.png
+A404	6	Performance	Lazy load optional tools	Implemented but untested	Implemented but untested	scripts/benchmark.py
+A405	6	Performance	Run network work off UI thread	Implemented but untested	Implemented but untested	scripts/benchmark.py
+A406	6	Performance	Run subprocess work off UI thread	Implemented but untested	Implemented but untested	scripts/benchmark.py
+A407	6	Performance	Display battery	Not implemented	Live verified	docs/screens/Dashboard.png
+A408	6	Performance	Display network throughput	Not implemented	Implemented but untested	main.py
+A409	6	Performance	Display app resource use	Not implemented	Live verified	docs/screens/Dashboard.png
+A410	6	Performance	Warn on low storage	Not implemented	Mock-tested	tests/test_workspace.py
+A411	6	Performance	Warn on high memory	Not implemented	Mock-tested	tests/test_workspace.py
+A412	6	Performance	Warn on high CPU	Not implemented	Mock-tested	tests/test_workspace.py
+A413	6	Performance	Measure sustained peak CPU	Not implemented	Not implemented	scripts/benchmark.py
+A414	7	Distribution	Bootstrap local Python 3.12	Live verified	Live verified	docs/STATUS.md
+A415	7	Distribution	Install locked environment	Live verified	Live verified	docs/STATUS.md
+A416	7	Distribution	Keep dependencies on D drive	Live verified	Live verified	docs/STATUS.md
+A417	7	Distribution	Run without local LLM	Live verified	Live verified	docs/STATUS.md
+A418	7	Distribution	Render with software graphics	Live verified	Live verified	docs/STATUS.md
+A419	7	Distribution	Build PyInstaller folder	Live verified	Live verified	docs/STATUS.md
+A420	7	Distribution	Launch packaged EXE	Live verified	Live verified	docs/STATUS.md
+A421	7	Distribution	Compile Inno installer	Live verified	Live verified	docs/STATUS.md
+A422	7	Distribution	Collect package notices	Live verified	Live verified	docs/STATUS.md
+A423	7	Distribution	Separate staging from private profiles	Live verified	Live verified	docs/STATUS.md
+A424	7	Distribution	Set owner-only storage ACL	Live verified	Live verified	docs/STATUS.md
+A425	7	Distribution	Run lint	Live verified	Live verified	docs/STATUS.md
+A426	7	Distribution	Run type checks	Live verified	Live verified	docs/STATUS.md
+A427	7	Distribution	Run automated tests	Live verified	Live verified	docs/STATUS.md
+A428	7	Distribution	Provide setup guide	Live verified	Live verified	docs/STATUS.md
+A429	7	Distribution	Document security limitations	Live verified	Live verified	docs/STATUS.md
+A430	7	Distribution	Document unsigned binary warning	Live verified	Live verified	docs/STATUS.md
+A431	7	Distribution	Select installation directory	Implemented but untested	Implemented but untested	docs/STATUS.md
+A432	7	Distribution	Select data directory	Implemented but untested	Implemented but untested	docs/STATUS.md
+A433	7	Distribution	Create shortcut	Implemented but untested	Implemented but untested	docs/STATUS.md
+A434	7	Distribution	Run first-launch wizard	Implemented but untested	Implemented but untested	docs/STATUS.md
+A435	7	Distribution	Store credentials in OS vault	Implemented but untested	Live verified	tests/test_vault.py cross-process synthetic Windows Credential Manager entry
+A436	7	Distribution	Revoke integration locally	Implemented but untested	Implemented but untested	docs/STATUS.md
+A437	7	Distribution	Use standard account	Implemented but untested	Implemented but untested	docs/STATUS.md
+A438	7	Distribution	Redirect caches to selected root	Implemented but untested	Implemented but untested	docs/STATUS.md
+A439	7	Distribution	Keep one integrated product	Implemented but untested	Implemented but untested	docs/STATUS.md
+A440	7	Distribution	Audit package for secrets	Partially implemented	Partially implemented	docs/STATUS.md
+A441	7	Distribution	Review redistribution licenses	Partially implemented	Partially implemented	docs/STATUS.md
+A442	7	Distribution	Maintain per-user config	Partially implemented	Partially implemented	docs/STATUS.md
+A443	7	Distribution	Keep all optional SDKs opt-in	Partially implemented	Partially implemented	docs/STATUS.md
+A444	7	Distribution	Validate lock on fresh machine	Partially implemented	Partially implemented	docs/STATUS.md
+A445	7	Distribution	Install on clean Windows machine	Blocked	Blocked	docs/STATUS.md
+A446	7	Distribution	Uninstall cleanly	Blocked	Blocked	docs/STATUS.md
+A447	7	Distribution	Verify different Windows users have separate memory	Blocked	Blocked	docs/STATUS.md
+A448	7	Distribution	Verify different Windows users have separate credentials	Blocked	Blocked	docs/STATUS.md
+A449	7	Distribution	Confirm owner license selection	Blocked	Blocked	docs/STATUS.md
+A450	7	Distribution	Backup profile	Not implemented	Live verified	tests/test_profiles.py
+A451	7	Distribution	Restore profile	Not implemented	Live verified	tests/test_profiles.py
+A452	7	Distribution	Enforce release gate before shareable build	Not implemented	Live verified	scripts/score.py --release
+A453	7	Distribution	Validate Windows 10	Not implemented	Not implemented	docs/STATUS.md
+A454	7	Distribution	Validate Windows 11 clean install	Not implemented	Not implemented	docs/STATUS.md

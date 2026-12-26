@@ -48,11 +48,13 @@ try {
   $grammar.Culture=$engine.RecognizerInfo.Culture
   $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new($grammar))
   if(-not $controlsOnly){
+  foreach($name in @("Aarav","Hey Aarav")){
   $prefix=[System.Speech.Recognition.GrammarBuilder]::new()
   $prefix.Culture=$engine.RecognizerInfo.Culture
-  $prefix.Append("Aarav")
+  $prefix.Append($name)
   $prefix.AppendDictation()
   $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new($prefix))
+  }
   }
   $engine.SetInputToDefaultAudioDevice()
   $end=[DateTime]::UtcNow.AddSeconds(60)
@@ -164,6 +166,15 @@ def installed_voices() -> list[str]:
     return names
 
 
+def capture_block(data: bytearray, block: bytes, started: bool) -> bool:
+    """Keep 400 ms of pre-roll so a late command reaches Windows dictation."""
+    audible = level(block) > 0.055
+    data.extend(block)
+    if not started and not audible:
+        del data[:-12800]
+    return audible
+
+
 def record(
     end: Event, meter: Callable[[float], None], device: int = -1, duration: float = 30
 ) -> bytes:
@@ -198,10 +209,8 @@ def record(
             h = headers[index]
             if h.flags & 1:
                 block = buffers[index].raw[: h.used]
-                data.extend(block)
-                amplitude = level(block)
-                meter(amplitude)
-                if amplitude > 0.055:
+                meter(level(block))
+                if capture_block(data, block, bool(last_sound)):
                     last_sound = time.monotonic()
                 elif last_sound and time.monotonic() - last_sound > 1.1:
                     break
@@ -234,6 +243,12 @@ try {
  [Console]::OpenStandardInput().CopyTo($memory)
  $memory.Position=0
  $engine.LoadGrammar([System.Speech.Recognition.DictationGrammar]::new())
+ $commands=[System.Speech.Recognition.Choices]::new([string[]]@(
+   "who are you","what is my name","open calculator","open notepad",
+   "open VS Code","stop listening","emergency stop","what time is it"))
+ $builder=[System.Speech.Recognition.GrammarBuilder]::new($commands)
+ $builder.Culture=$engine.RecognizerInfo.Culture
+ $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new($builder))
  $engine.SetInputToWaveStream($memory)
  $result=$engine.Recognize([TimeSpan]::FromSeconds(10))
  if($result -and $result.Confidence -ge 0.35){

@@ -1,4 +1,5 @@
 import re
+import time
 import secrets
 from threading import Event
 from concurrent.futures import Future, ThreadPoolExecutor
@@ -42,6 +43,10 @@ class Bot:
         self.stop_audio = Event()
         self.emergency = lambda: self.engine.cancel(True)
         self.activation = 0.0
+        self.detail = "Send /status in private chat"
+        self.sending = False
+        self.retry_at = 0.0
+        self.failures = 0
 
     def upload(self, name: str, data: bytes) -> str:
         if name == "spoken-reply.wav":
@@ -226,23 +231,66 @@ class Bot:
     def tick(self) -> None:
         if self.stopped:
             return
+        if time.monotonic() < self.retry_at:
+            return
         self.notify()
         if self.future:
             if not self.future.done():
                 return
             try:
-                for update in self.future.result():
+                updates = self.future.result()
+                self.failures = 0
+                if self.sending:
+                    self.detail = "Reply accepted by Telegram"
+                for update in updates:
                     if self.stopped:
                         return
                     self.offset = max(self.offset, update["update_id"] + 1)
                     try:
                         self.handle(update)
-                    except (PermissionError, ValueError):
-                        continue
-                self.status = "Polling • " + self.session
+                        self.detail = "Owner message received"
+                    except PermissionError:
+                        msg = update.get("message", {})
+                        if msg.get("from", {}).get("id") != self.owner.user:
+                            self.detail = "Sender rejected. Check owner ID"
+                        elif msg.get("chat", {}).get("type") != "private" or "text" not in msg:
+                            self.detail = "Use private text only"
+                        elif msg.get("date", 0) < self.activation:
+                            self.detail = "Old message. Send /status again"
+                        elif not 0 <= time.time() - msg.get("date", 0) < 120:
+                            self.detail = "Check PC clock and message age"
+                        else:
+                            self.detail = "Filtered. Wait 3s and resend new text"
+                    except ValueError:
+                        self.detail = "Command rejected. Check PC settings"
+                self.status = "Polling • " + self.detail
+            except httpx.HTTPStatusError as exc:
+                code = exc.response.status_code
+                reason = {
+                    401: "Check bot token",
+                    404: "Check bot token",
+                    403: "Unblock bot and press Start",
+                    409: "Check other bot instances or webhook",
+                }.get(code, "Check Telegram settings")
+                self.status = f"Stopped • HTTP {code} • {reason}"
+                self.close()
+                return
+            except httpx.TransportError:
+                self.future = None
+                self.failures += 1
+                if self.failures > 3:
+                    self.status = "Stopped • Network unavailable. Reconnect"
+                    self.close()
+                    return
+                if self.sending:
+                    self.detail = "Reply unconfirmed. Send /status"
+                self.retry_at = time.monotonic() + 2 ** self.failures
+                self.status = "Network error • Retrying"
+                return
             except Exception as exc:
                 self.status = "Stopped • " + type(exc).__name__
                 self.close()
                 return
         if not self.stopped:
+            self.sending = bool(self.out)
             self.future = self.pool.submit(self.http, self.out.popleft() if self.out else "")

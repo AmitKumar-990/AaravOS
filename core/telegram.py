@@ -16,9 +16,12 @@ class Owner:
         ):
             raise ValueError("Private numeric IDs required")
 
-    def accept(self, db: sqlite3.Connection, update: dict) -> str:
+    def accept(
+        self, db: sqlite3.Connection, update: dict, *, now: float | None = None
+    ) -> str:
         """Inbound checks only. Caller must obtain updates from authenticated polling."""
         try:
+            current = time.time() if now is None else now
             uid = update["update_id"]
             msg = update["message"]
             sender = msg["from"]
@@ -29,7 +32,7 @@ class Owner:
                 type(uid) is not int
                 or uid < 0
                 or type(sent) is not int
-                or not 0 <= time.time() - sent < 120
+                or not 0 <= current - sent < 120
                 or type(sender["id"]) is not int
                 or type(chat["id"]) is not int
                 or sender["id"] != self.user
@@ -49,9 +52,9 @@ class Owner:
                 "CREATE TABLE IF NOT EXISTS telegram(owner INTEGER PRIMARY KEY, last INTEGER, at REAL)"
             )
             row = db.execute("SELECT last,at FROM telegram WHERE owner=?", (self.user,)).fetchone()
-            if row and (uid <= row[0] or (body != "/stopall" and time.time() - row[1] < 2)):
+            if row and (uid <= row[0] or (body != "/stopall" and current - row[1] < 2)):
                 raise PermissionError
             db.execute(
-                "INSERT OR REPLACE INTO telegram VALUES(?,?,?)", (self.user, uid, time.time())
+                "INSERT OR REPLACE INTO telegram VALUES(?,?,?)", (self.user, uid, current)
             )
         return body

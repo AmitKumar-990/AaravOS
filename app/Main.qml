@@ -213,7 +213,7 @@ ApplicationWindow {
                     Action {visible:!!info.enabled;enabled:!info.muted;text:info.state==="listening"?"Finish":"Push to talk";onClicked:backend.act(info.state==="listening"?"finishVoice":"talk","","")}
                     Action {visible:info.state==="speaking";text:"Stop speaking";onClicked:backend.act("interrupt","","")}
                 }
-                Label {Layout.alignment:Qt.AlignHCenter;color:"#a5a6ab";text:(info.muted?"Mic off":"Mic enabled")+"     /     "+(info.provider||"Local")+"     /     Telegram "+(info.destination?"connected":"off")}
+                Label {Layout.fillWidth:true;horizontalAlignment:Text.AlignHCenter;wrapMode:Text.Wrap;color:"#a5a6ab";text:(info.muted?"Mic off":"Mic enabled")+"     /     "+(info.provider||"Local")+"     /     Telegram "+(info.botStatus||"off")}
                 Label {Layout.fillWidth:true;horizontalAlignment:Text.AlignHCenter;textFormat:Text.PlainText;wrapMode:Text.Wrap;maximumLineCount:3;elide:Text.ElideRight
                     text:info.enabled && chatRows.length?(chatRows[chatRows.length-1].summary||chatRows[chatRows.length-1].body):info.locked?"Stopped. Press START to reactivate.":"Press START to enable local wake listening."}
             }

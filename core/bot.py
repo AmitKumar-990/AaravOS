@@ -1,5 +1,6 @@
 import re
 import time
+from email.utils import parsedate_to_datetime
 import secrets
 from threading import Event
 from concurrent.futures import Future, ThreadPoolExecutor
@@ -43,6 +44,8 @@ class Bot:
         self.stop_audio = Event()
         self.emergency = lambda: self.engine.cancel(True)
         self.activation = 0.0
+        self.connected_at = time.monotonic()
+        self.clock: tuple[float, float] | None = None
         self.detail = "Send /status in private chat"
         self.sending = False
         self.retry_at = 0.0
@@ -99,18 +102,36 @@ class Bot:
             data = r.json()
             if data.get("ok") is not True:
                 raise ValueError("Polling failed")
+            if not message:
+                self.clock = None
+                try:
+                    stamp = parsedate_to_datetime(r.headers.get("Date", ""))
+                    if stamp.tzinfo is not None:
+                        self.clock = (stamp.timestamp(), time.monotonic())
+                except (ValueError, TypeError, OverflowError, OSError):
+                    pass
             return [] if message else data["result"]
 
+    def message_times(self) -> tuple[float, float]:
+        # Use the HTTPS polling response's clock for both freshness and session age.
+        if self.clock is None:
+            return time.time(), self.activation
+        server, received = self.clock
+        now = server + (time.monotonic() - received)
+        cutoff = server - (received - self.connected_at) if self.activation else 0.0
+        return now, cutoff
+
     def handle(self, update: dict) -> None:
+        now, cutoff = self.message_times()
         e = self.engine
         msg = update.get("message", {})
         if (
             self.stopped
             or "voice" in msg
-            or (self.activation and msg.get("date", 0) < self.activation)
+            or (cutoff and msg.get("date", 0) < cutoff)
         ):
             raise PermissionError
-        text = self.owner.accept(e.s.db, update)
+        text = self.owner.accept(e.s.db, update, now=now)
         cmd, _, arg = text.partition(" ")
         if cmd == "/stopall":
             self.emergency()
@@ -250,15 +271,16 @@ class Bot:
                         self.handle(update)
                         self.detail = "Owner message received"
                     except PermissionError:
+                        now, cutoff = self.message_times()
                         msg = update.get("message", {})
                         if msg.get("from", {}).get("id") != self.owner.user:
                             self.detail = "Sender rejected. Check owner ID"
                         elif msg.get("chat", {}).get("type") != "private" or "text" not in msg:
                             self.detail = "Use private text only"
-                        elif msg.get("date", 0) < self.activation:
+                        elif msg.get("date", 0) < cutoff:
                             self.detail = "Old message. Send /status again"
-                        elif not 0 <= time.time() - msg.get("date", 0) < 120:
-                            self.detail = "Check PC clock and message age"
+                        elif not 0 <= now - msg.get("date", 0) < 120:
+                            self.detail = f"Message age {int(now - msg.get('date', 0))}s. Resend /status"
                         else:
                             self.detail = "Filtered. Wait 3s and resend new text"
                     except ValueError:

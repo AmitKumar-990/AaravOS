@@ -153,3 +153,49 @@ def test_telegram_status_diagnostics():
     finally:
         bot.close()
         engine.s.db.close()
+
+
+def test_telegram_clock_skew():
+    import sqlite3
+    from email.utils import formatdate
+    from unittest import TestCase
+    from unittest.mock import Mock
+
+    import httpx
+
+    server = 1800000000
+    engine = Mock()
+    engine.s.db = sqlite3.connect(":memory:")
+
+    def poll(request):
+        return httpx.Response(
+            200, headers={"Date": formatdate(server, usegmt=True)}, json={"ok": True, "result": []}
+        )
+
+    bot = Bot(engine, Owner(7, 7), "12345:" + "a" * 30, "Home", httpx.MockTransport(poll))
+    try:
+        bot.connected_at -= 20
+        bot.activation = time.time() - 20
+        bot.http("")
+        msg = {
+            "from": {"id": 7, "is_bot": False},
+            "chat": {"id": 7, "type": "private"},
+            "date": server - 2,
+            "text": "/status",
+        }
+        with patch("time.time", return_value=server - 60):
+            bot.handle({"update_id": 1, "message": msg})
+        assert bot.out.popleft().startswith("Remote tasks")
+        engine.s.db.execute("UPDATE telegram SET at=0")
+        engine.s.db.commit()
+        with TestCase().assertRaises(PermissionError):
+            bot.handle({"update_id": 1, "message": msg})
+        for age in (30, 125, -20):
+            with TestCase().assertRaises(PermissionError):
+                bot.handle({"update_id": 2, "message": dict(msg, date=server - age)})
+        with patch("time.time", return_value=server + 600):
+            bot.handle({"update_id": 3, "message": msg})
+        assert bot.out.popleft().startswith("Remote tasks")
+    finally:
+        bot.close()
+        engine.s.db.close()

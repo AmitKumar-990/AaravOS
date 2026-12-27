@@ -107,3 +107,49 @@ def test_spoken_reply(tmp_path):
         bot.close()
         e.pool.shutdown()
         e.s.db.close()
+
+
+def test_telegram_status_diagnostics():
+    import sqlite3
+    from concurrent.futures import Future
+    from unittest.mock import Mock
+    import httpx
+
+    engine = Mock()
+    engine.s.db = sqlite3.connect(":memory:")
+    bot = Bot(engine, Owner(7, 7), "12345:" + "a" * 30, "Home")
+    bot.pool.submit = Mock()
+    try:
+        for uid, sender, expected in (
+            (1, 8, "Sender rejected"),
+            (2, 7, "Owner message received"),
+            (3, 7, "Filtered"),
+        ):
+            bot.sending = False
+            bot.future = Future()
+            bot.future.set_result([{
+                "update_id": uid,
+                "message": {
+                    "from": {"id": sender, "is_bot": False},
+                    "chat": {"id": sender, "type": "private"},
+                    "date": int(time.time()),
+                    "text": "/status",
+                },
+            }])
+            bot.tick()
+            assert expected in bot.status
+            if uid == 2:
+                assert "Remote tasks" in bot.pool.submit.call_args.args[1]
+        bot.future = Future()
+        bot.future.set_exception(httpx.ReadTimeout("timeout"))
+        bot.tick()
+        assert "Retrying" in bot.status and not bot.stopped
+        bot.retry_at = 0
+        bot.future = Future()
+        response = httpx.Response(409, request=httpx.Request("POST", "https://example.org"))
+        bot.future.set_exception(httpx.HTTPStatusError("hidden", request=response.request, response=response))
+        bot.tick()
+        assert "409" in bot.status and bot.stopped
+    finally:
+        bot.close()
+        engine.s.db.close()
